@@ -1,7 +1,7 @@
 // Écran « Aujourd'hui » : séance(s) du jour, cases à cocher, routines, étirements, saisie rapide.
 
 import {
-  jourDuProgramme, premierJour, dernierJour, vacances, estJourDeTest,
+  jourDuProgramme, premierJour, dernierJour, vacances, titreJour,
   couleurType, LIBELLES_TYPES, decouperSeance, routine,
 } from '../programme.js';
 import { suiviJour, majJour, reglages, aDesDonnees } from '../store.js';
@@ -56,14 +56,12 @@ export function afficherJour(conteneur, iso) {
         <span class="badge type" style="background:${couleur}">${esc(LIBELLES_TYPES[jour.type] || jour.type)}</span>
         ${jour.semaine_allegee ? '<span class="badge allegee">Semaine allégée</span>' : ''}
         ${vac ? `<span class="badge vacances">Vacances de ${esc(vac.nom)}</span>` : ''}
-        ${estJourDeTest(iso) ? '<span class="badge test">Jour de tests</span>' : ''}
         ${jour.repete ? '<span class="badge repetee">Semaine répétée (recalage)</span>' : ''}
       </div>
       ${iso !== aujourdhui && jourDuProgramme(aujourdhui) ? '<button class="lien" data-aller="' + aujourdhui + '">↩ Revenir à aujourd\'hui</button>' : ''}
     </header>
 
     ${iso === aujourdhui ? blocAlertes(alertes(aujourdhui)) + rappelSauvegarde(aujourdhui) : ''}
-    ${estJourDeTest(iso) ? '<p class="carte info">📏 Jour de tests : notez vos résultats dans l\'écran <a href="#/suivi">Suivi</a>.</p>' : ''}
     ${TYPES_AVEC_ECHAUFFEMENT.includes(jour.type) ? blocEchauffement(iso) : ''}
 
     ${seances.map((s, si) => carteSeance(iso, jour, s, si, suivi)).join('')}
@@ -108,7 +106,7 @@ function carteSeance(iso, jour, seance, si, suivi) {
   const couleur = couleurType(jour.type);
   const faite = !!suivi.seances?.[si];
   let titre = seance.titre;
-  if (!titre) titre = jour.seances.length === 1 ? jour.titre : seance.items[0].texte;
+  if (!titre) titre = jour.seances.length === 1 ? titreJour(jour) : seance.items[0].texte;
 
   if (jour.type === 'repos') {
     return `
@@ -118,7 +116,7 @@ function carteSeance(iso, jour, seance, si, suivi) {
       </section>`;
   }
 
-  const items = seance.items.map((item, ii) => ligneExercice(iso, jour, item, `s${si}i${ii}`, suivi)).join('');
+  const items = seance.items.map((item) => ligneExercice(iso, jour, item, `s${si}i${item.n}`, suivi)).join('');
   const duree = /\d\s*min\b/.test(titre) ? '' : dureeSeance(seance, jour); // déjà dans le nom
   const { faits, total } = avancement(jour, seance, si, suivi);
   const etat = faite ? '<span class="seance-ok">✓ Faite</span>' : total > 1 ? `${faits}/${total} exercices` : '';
@@ -146,9 +144,9 @@ function avancement(jour, seance, si, suivi) {
   const exos = suivi.exos || {};
   let faits = 0;
   let total = 0;
-  seance.items.forEach((item, ii) => {
+  seance.items.forEach((item) => {
     if (item.option) return;
-    const cle = `s${si}i${ii}`;
+    const cle = `s${si}i${item.n}`;
     const r = item.routine ? routine(item.routine, jour.bloc) : null;
     if (r && r.exercices.length) {
       total += r.exercices.length;
@@ -262,9 +260,9 @@ function brancherEvenements(conteneur, racine, iso, jour, seances) {
   // Coche automatiquement « séance faite » quand tous les exercices (hors option) sont cochés.
   const verifierSeance = (j, si) => {
     const s = seances[si];
-    const tout = s.items.every((item, ii) => {
+    const tout = s.items.every((item) => {
       if (item.option) return true;
-      const cle = `s${si}i${ii}`;
+      const cle = `s${si}i${item.n}`;
       const r = item.routine ? routine(item.routine, jour.bloc) : null;
       if (r && r.exercices.length) return r.exercices.every((_, k) => j.exos[`${cle}r${k}`]);
       return j.exos[cle];

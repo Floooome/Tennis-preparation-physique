@@ -1,6 +1,5 @@
 // Graphiques en SVG, sans bibliothèque.
 // - courbeJours : une valeur par jour (douleur, fatigue) dans le temps
-// - courbeTests : résultats aux 5 dates de tests
 // Toucher (ou survoler) un graphique affiche la valeur la plus proche.
 
 import { esc } from './ui.js';
@@ -70,60 +69,6 @@ export function courbeJours({ points, debut, fin, yMin, yMax, seuil, auDela, tit
         <line class="viseur" y1="${M.h}" y2="${H - M.b}" visibility="hidden"/>
       </svg>
       <div class="infobulle" hidden></div>
-    </figure>`;
-}
-
-// etiquettes : ["17 déc.", ...] ; series : [{ nom, couleur, valeurs: [nombre|null, ...] }]
-export function courbeTests({ etiquettes, series, unite, titre, note }) {
-  const toutes = series.flatMap((s) => s.valeurs).filter((v) => typeof v === 'number');
-  const pas = etiquettes.length > 1 ? largeur / (etiquettes.length - 1) : 0;
-  const x = (i) => M.g + i * pas;
-  let yMin = Math.min(...toutes);
-  let yMax = Math.max(...toutes);
-  if (!toutes.length) { yMin = 0; yMax = 10; }
-  if (yMin === yMax) { yMin -= 1; yMax += 1; }
-  const marge = (yMax - yMin) * 0.15;
-  yMin -= marge;
-  yMax += marge;
-  const y = (v) => M.h + (1 - (v - yMin) / (yMax - yMin)) * hauteur;
-  const arrondi = (v) => (Math.abs(yMax - yMin) < 10 ? Math.round(v * 10) / 10 : Math.round(v));
-
-  const axeX = etiquettes.map((e, i) => `<text class="axe" x="${x(i)}" y="${H - 8}" text-anchor="${i === 0 ? 'start' : i === etiquettes.length - 1 ? 'end' : 'middle'}">${esc(e)}</text>`).join('');
-  const donnees = [];
-  const dessins = series.map((s) => {
-    let chemin = '';
-    let precedent = false;
-    let dernier = null;
-    s.valeurs.forEach((v, i) => {
-      if (typeof v !== 'number') { precedent = false; return; }
-      chemin += `${precedent ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`;
-      precedent = true;
-      dernier = i;
-      donnees.push({ x: x(i), y: y(v), t: `${etiquettes[i]}${series.length > 1 ? ' · ' + s.nom : ''} : ${v} ${unite}` });
-    });
-    const points = s.valeurs.map((v, i) => (typeof v === 'number'
-      ? `<circle class="point" cx="${x(i)}" cy="${y(v)}" r="4.5" fill="${s.couleur}"/>` : '')).join('');
-    const etiquette = series.length > 1 && dernier !== null
-      ? `<text class="etiquette-serie" x="${x(dernier) + (dernier === etiquettes.length - 1 ? -8 : 8)}" y="${y(s.valeurs[dernier]) - 8}" text-anchor="${dernier === etiquettes.length - 1 ? 'end' : 'start'}">${esc(s.nom)}</text>` : '';
-    return `<path class="ligne" d="${chemin}" stroke="${s.couleur}"/>${points}${etiquette}`;
-  }).join('');
-
-  const ticks = [yMin + marge, (yMin + yMax) / 2, yMax - marge].map(arrondi);
-  const legende = series.length > 1
-    ? `<p class="legende-graphe">${series.map((s) => `<span><i style="background:${s.couleur}"></i>${esc(s.nom)}</span>`).join('')}</p>` : '';
-
-  return `
-    <figure class="graphe" data-points='${esc(JSON.stringify(donnees))}'>
-      <figcaption>${esc(titre)}${note ? ` <small>${esc(note)}</small>` : ''}</figcaption>
-      ${legende}
-      ${toutes.length ? `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titre)}">
-        ${grilleY(yMin, yMax, [...new Set(ticks)], y)}
-        ${axeX}
-        ${dessins}
-        <line class="viseur" y1="${M.h}" y2="${H - M.b}" visibility="hidden"/>
-      </svg>
-      <div class="infobulle" hidden></div>` : '<p class="aide">Pas encore de résultat.</p>'}
     </figure>`;
 }
 

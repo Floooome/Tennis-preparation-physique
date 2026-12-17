@@ -8,7 +8,6 @@ const MIN_PAR_SERIE = 1.5;        // une série + la récupération
 const MIN_PAR_SERIE_LOURDE = 2.5; // 8 répétitions ou moins : plus de récupération
 const SERIES_PAR_DEFAUT = 3;      // exercice sans nombre de séries (ex. « Squat gobelet »)
 const MIN_PAR_REPETITION_COURSE = 0.75; // « Navettes ×6 », « 6 accélérations »
-const MIN_TESTS = 20;
 
 const nombre = (t) => Number(String(t).replace(',', '.'));
 
@@ -62,7 +61,6 @@ function dureeExercice(texte, bloc, series) {
 }
 
 function dureeRoutine(cle, bloc, series) {
-  if (cle === 'tests') return [MIN_TESTS, MIN_TESTS];
   const r = routine(cle, bloc);
   if (!r) return null;
   if (r.duree) return [r.duree, r.duree];
@@ -95,9 +93,8 @@ export function dureeSeance(seance, jour) {
     const d = item.routine ? dureeRoutine(item.routine, jour.bloc, series) : dureeExercice(item.texte, jour.bloc, series);
     if (!d) continue;
     connu = true;
-    const k = item.routine === 'tests' ? 1 : divise; // les tests ne sont pas raccourcis
-    a += d[0] / k;
-    b += d[1] / k;
+    a += d[0] / divise;
+    b += d[1] / divise;
   }
   if (!connu) return '';
   // durée recopiée telle quelle quand elle est écrite (« sinon 30 min de vélo »)

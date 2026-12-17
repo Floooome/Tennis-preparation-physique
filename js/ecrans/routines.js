@@ -199,10 +199,10 @@ function seanceGuidee(racine, cle) {
     let trouve = false;
     majJour(iso, (suivi) => {
       j.seances.map(decouperSeance).forEach((s, si) => {
-        s.items.forEach((item, ii) => {
+        s.items.forEach((item) => {
           if (item.routine !== cle) return;
           trouve = true;
-          r.exercices.forEach((_, k) => { suivi.exos[`s${si}i${ii}r${k}`] = true; });
+          r.exercices.forEach((_, k) => { suivi.exos[`s${si}i${item.n}r${k}`] = true; });
         });
       });
     });

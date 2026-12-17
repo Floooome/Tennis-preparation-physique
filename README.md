@@ -7,7 +7,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 
 | Fichier | Rôle |
 |---|---|
-| `data/programme-tennis-2027.json` | **Le programme** (séances, routines, tests…). C'est le seul fichier à modifier pour changer le contenu. |
+| `data/programme-tennis-2027.json` | **Le programme** (séances, routines… ; les tests physiques qu'il contient ne sont pas affichés). C'est le seul fichier à modifier pour changer le contenu. |
 | `index.html` | La page de l'application |
 | `css/style.css` | L'apparence |
 | `js/app.js` | Démarrage et navigation entre les écrans |

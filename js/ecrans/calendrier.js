@@ -1,6 +1,6 @@
 // Écran « Calendrier » : vue mois, du lundi au dimanche.
 
-import { jourDuProgramme, premierJour, dernierJour, vacances, couleurType, LIBELLES_TYPES, programme } from '../programme.js';
+import { jourDuProgramme, premierJour, dernierJour, vacances, couleurType, LIBELLES_TYPES, programme, titreJour } from '../programme.js';
 import { etatJournee } from '../bilan.js';
 import { aujourdhuiISO, toISO, formatMois } from '../dates.js';
 import { esc, surGlisser } from '../ui.js';
@@ -49,11 +49,11 @@ export function afficherCalendrier(conteneur, mois) {
     const style = jour ? `style="--c:${couleurType(jour.type)}"` : '';
     cases += `
       <button class="${classes.join(' ')}" ${style} ${jour ? `data-date="${iso}"` : 'disabled'}
-        aria-label="${esc(iso)}${jour ? ' : ' + esc(jour.titre) : ''}${etat === 'faite' ? ', faite' : ''}">
+        aria-label="${esc(iso)}${jour ? ' : ' + esc(titreJour(jour)) : ''}${etat === 'faite' ? ', faite' : ''}">
         <span class="num">${j}</span>
         ${etat === 'faite' ? '<span class="coche" aria-hidden="true">✓</span>' : ''}
         ${etat === 'partielle' ? '<span class="coche partielle" aria-hidden="true">½</span>' : ''}
-        ${jour ? `<span class="titre-cal">${esc(jour.titre)}</span>` : ''}
+        ${jour ? `<span class="titre-cal">${esc(titreJour(jour))}</span>` : ''}
       </button>`;
   }
 

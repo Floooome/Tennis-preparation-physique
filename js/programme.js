@@ -96,17 +96,9 @@ export function vacances(iso) {
   return (data.vacances_scolaires_zone_C || []).find((v) => iso >= v.debut && iso <= v.fin) || null;
 }
 
-export function estJourDeTest(iso) {
-  const j = parDate.get(iso);
-  return !!j && !j.repete && (data.dates_tests || []).includes(j.dateProgramme);
-}
-
-// Les dates de tests, placées sur le calendrier réel (après recalage éventuel).
-export function datesDesTests() {
-  return (data.dates_tests || []).map((d) => {
-    const j = calendrier.find((x) => x.dateProgramme === d && !x.repete);
-    return j ? j.date : d;
-  });
+// Titre d'un jour sans la mention des tests (« Tests + Jambes… » → « Jambes… »).
+export function titreJour(jour) {
+  return jour.titre.replace(/^Tests \+ /, '');
 }
 
 // Le JSON donne des noms de couleur ("bleu"...) ; on les traduit en couleurs lisibles au soleil.
@@ -142,19 +134,12 @@ export function detecterRoutine(texte) {
   if (t.includes('épaule/coude')) return 'epaule_coude';
   if (/^(protocole )?tibia\b/.test(t)) return 'tibia';
   if (t.startsWith('mobilité')) return 'mobilite_vendredi';
-  if (/^tests\b/.test(t)) return 'tests';
+  if (/^tests\b/.test(t)) return 'tests'; // repéré pour être retiré des séances
   return null;
 }
 
 // Renvoie { nom, exercices:[{nom, series, reps}], progression, regles } pour une routine.
 export function routine(cle, bloc) {
-  if (cle === 'tests') {
-    return {
-      nom: 'Tests physiques',
-      exercices: data.tests.map((t) => ({ nom: t.nom, reps: `${t.protocole} (${t.unite})` })),
-      regles: ['Saisissez vos résultats dans l\'écran « Suivi ».'],
-    };
-  }
   const r = data.routines[cle];
   if (!r) return null;
   const regles = r.regles || (r.regle ? [r.regle] : []);
@@ -243,7 +228,10 @@ export function decouperSeance(texte) {
     textes = couperCorps(segs[0], false);
   }
 
-  const items = textes.map((t) => ({ texte: majuscule(t), routine: detecterRoutine(t), option: false }));
-  for (const o of options) items.push({ texte: majuscule(o), routine: null, option: true });
+  const tous = textes.map((t) => ({ texte: majuscule(t), routine: detecterRoutine(t), option: false }));
+  for (const o of options) tous.push({ texte: majuscule(o), routine: null, option: true });
+  // n = position d'origine : sert de clé pour les cases cochées (« s0i2 »), même si un élément est retiré.
+  // Les tests physiques ne sont pas affichés (choix de l'utilisateur).
+  const items = tous.map((it, n) => ({ ...it, n })).filter((it) => it.routine !== 'tests');
   return { titre, items, modifs };
 }

@@ -155,7 +155,6 @@ button { font: inherit; color: inherit; }
 .badge.type { color: #fff; }
 .badge.allegee { background: #e8f4ff; border-color: #1d5fd1; color: #0b3a8a; }
 .badge.vacances { background: var(--vacances); border-color: #c9a400; color: #5c4a00; }
-.badge.test { background: #f1e8ff; border-color: #6d28d9; color: #4c1d95; }
 
 .entete-jour .lien { display: block; margin: 4px auto 0; }
 
@@ -591,19 +590,6 @@ textarea {
 .tableau th, .tableau td { padding: 6px 8px; border-bottom: 1px solid #e3e6ea; text-align: left; vertical-align: top; }
 .tableau td:nth-child(2), .tableau td:nth-child(3), .tableau td:nth-child(4) { text-align: center; }
 
-.test h2 { margin-bottom: 2px; }
-.ligne-test { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid #eceef2; }
-.ligne-test.prochaine { background: #f1e8ff; border-radius: 8px; padding: 6px; }
-.date-test { width: 70px; flex: none; font-weight: 700; color: var(--texte); text-decoration: none; }
-.date-test small { display: block; color: #6d28d9; }
-.champs { flex: 1; min-width: 0; display: flex; gap: 6px; }
-.saisie-test {
-  flex: 1; width: 100%; min-width: 0; min-height: 46px; font: inherit; font-weight: 700; text-align: center;
-  border: 2px solid var(--bord); border-radius: 10px;
-}
-.saisie-test.invalide { border-color: var(--haut); background: #fff1f1; }
-.unite { width: 46px; flex: none; overflow-wrap: anywhere; font-size: .8rem; color: var(--doux); }
-.message-test { margin: 8px 0 0; font-weight: 700; color: #8a4b00; }
 
 /* ---------- Réglages ---------- */
 
