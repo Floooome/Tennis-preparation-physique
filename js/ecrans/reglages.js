@@ -52,15 +52,6 @@ export function afficherReglages(conteneur) {
       <p class="message-import" aria-live="polite"></p>
     </section>
 
-    <section class="carte">
-      <h2>⏱ Séance guidée</h2>
-      <label class="etiquette" for="recup">Récupération entre les séries (secondes)</label>
-      <div class="ligne-champ">
-        <input type="number" id="recup" min="15" max="300" step="15" value="${g.recup || 45}" inputmode="numeric">
-        <button class="bouton" data-r="recup">Enregistrer</button>
-      </div>
-    </section>
-
     <p class="aide centre">Programme : data/programme-tennis-2027.json</p>
   `;
 
@@ -144,11 +135,6 @@ export function afficherReglages(conteneur) {
     setTimeout(recharger, 800);
   };
 
-  racine.querySelector('[data-r="recup"]').onclick = () => {
-    const v = Math.min(300, Math.max(15, Number(racine.querySelector('#recup').value) || 45));
-    majReglages((x) => { x.recup = v; });
-    recharger();
-  };
 }
 
 function blocProposition(dateMatch, matchProgramme, p) {

@@ -49,13 +49,6 @@ export function vignette(texte) {
   </button>`;
 }
 
-// Grande illustration, directement dans la page (séance guidée).
-export function illustrationGrande(texte) {
-  const liste = illustrationsPour(texte);
-  if (!liste.length) return '';
-  return `<div class="illus-grandes">${liste.map((ill) => image(ill, 'grande')).join('')}</div>`;
-}
-
 function credits(liste) {
   const sources = [...new Set(liste.map((i) => i.source))];
   return sources.map((s) => donnees.credits?.[s]).filter(Boolean).join(' · ');

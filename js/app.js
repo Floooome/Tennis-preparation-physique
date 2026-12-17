@@ -3,7 +3,6 @@
 // Adresses (après le #) :
 //   #/jour/2027-01-12        → détail d'un jour (l'écran « Aujourd'hui »)
 //   #/calendrier/2027-01     → calendrier du mois
-//   #/routines/tibia/guide   → fiches et séance guidée
 //   #/suivi, #/reglages
 
 import { chargerProgramme, premierJour, dernierJour, appliquerRecalages } from './programme.js';
@@ -11,7 +10,6 @@ import { demanderPersistance, stockageDisponible, reglages } from './store.js';
 import { aujourdhuiISO } from './dates.js';
 import { afficherJour } from './ecrans/aujourdhui.js';
 import { afficherCalendrier } from './ecrans/calendrier.js';
-import { afficherRoutines } from './ecrans/routines.js';
 import { afficherSuivi } from './ecrans/suivi.js';
 import { afficherReglages } from './ecrans/reglages.js';
 import { chargerIllustrations, activerVisionneuse } from './illustrations.js';
@@ -25,19 +23,12 @@ function jourParDefaut() {
   return a;
 }
 
-let nettoyer = null; // arrête un minuteur en cours quand on change d'écran
-
 function router() {
-  const [, ecran = 'jour', param, mode] = location.hash.split('/');
-  if (nettoyer) nettoyer();
-  nettoyer = null;
+  const [, ecran = 'jour', param] = location.hash.split('/');
 
   switch (ecran) {
     case 'calendrier':
       afficherCalendrier(racine, param);
-      break;
-    case 'routines':
-      nettoyer = afficherRoutines(racine, param, mode);
       break;
     case 'suivi':
       afficherSuivi(racine);
