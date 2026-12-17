@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prépa tennis 2027</title>
+  <meta name="theme-color" content="#0f2a4a">
+  <meta name="description" content="Suivi de la préparation physique tennis 2027">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icone.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icone-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Prépa tennis">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <p id="alerte-stockage" class="alerte" hidden>
+    ⚠️ Ce navigateur n'enregistre pas les données (navigation privée ?). Votre suivi sera perdu à la fermeture.
+  </p>
+
+  <main id="ecran">
+    <p class="chargement">Chargement…</p>
+  </main>
+
+  <nav class="barre-nav" aria-label="Navigation principale">
+    <a href="#/jour" data-onglet="jour"><span aria-hidden="true">🎾</span>Aujourd'hui</a>
+    <a href="#/calendrier" data-onglet="calendrier"><span aria-hidden="true">🗓️</span>Calendrier</a>
+    <a href="#/routines" data-onglet="routines"><span aria-hidden="true">📋</span>Routines</a>
+    <a href="#/suivi" data-onglet="suivi"><span aria-hidden="true">📈</span>Suivi</a>
+    <a href="#/reglages" data-onglet="reglages"><span aria-hidden="true">⚙️</span>Réglages</a>
+  </nav>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

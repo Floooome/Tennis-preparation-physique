@@ -1,0 +1,1778 @@
+{
+ "athlete": {
+  "sport": "tennis",
+  "classement": "15/3",
+  "objectif": "1re journée des championnats par équipes de printemps (date provisoire : 2027-04-04)",
+  "zones_fragiles": [
+   "épaule (renforcer l'arrière de l'épaule, demande du chirurgien)",
+   "coude",
+   "tibia (périostite récidivante, douleur actuellement faible et passagère)"
+  ]
+ },
+ "couleurs": {
+  "tennis": "bleu",
+  "renfo": "orange",
+  "cardio": "vert",
+  "mob": "turquoise",
+  "repos": "gris",
+  "match": "rouge"
+ },
+ "blocs": [
+  {
+   "num": 1,
+   "nom": "Fondations",
+   "debut": "2026-12-17",
+   "fin": "2027-01-10"
+  },
+  {
+   "num": 2,
+   "nom": "Force",
+   "debut": "2027-01-11",
+   "fin": "2027-02-07"
+  },
+  {
+   "num": 3,
+   "nom": "Puissance et vitesse",
+   "debut": "2027-02-08",
+   "fin": "2027-03-07"
+  },
+  {
+   "num": 4,
+   "nom": "Spécifique tennis et affûtage",
+   "debut": "2027-03-08",
+   "fin": "2027-04-03"
+  }
+ ],
+ "semaine_type": {
+  "lundi": "Tennis au club (vacances scolaires : tennis libre ou 30 min de vélo)",
+  "mardi": "Séance A jambes + tibia, puis routine épaule arrière",
+  "mercredi": "Cardio doux puis séance B2 haut du corps volume",
+  "jeudi": "Repos complet",
+  "vendredi": "Mobilité + tibia + routine épaule arrière ; tennis libre tranquille en option",
+  "samedi": "Séance C cardio intense, dehors et de jour",
+  "dimanche": "Séance B1 haut du corps force"
+ },
+ "regles_generales": [
+  "4e semaine de chaque bloc allégée (volume réduit d'un tiers à la moitié)",
+  "Fatigue ≥ 7/10 deux jours de suite : la séance suivante devient de la mobilité",
+  "Pas deux jours de cardio d'affilée",
+  "Deux fois plus de tirages que de poussées, pas de charge lourde au-dessus de la tête",
+  "Sommeil 7 h 30 minimum"
+ ],
+ "vacances_scolaires_zone_C": [
+  {
+   "nom": "Noël",
+   "debut": "2026-12-19",
+   "fin": "2027-01-03"
+  },
+  {
+   "nom": "Hiver",
+   "debut": "2027-02-06",
+   "fin": "2027-02-21"
+  }
+ ],
+ "routines": {
+  "epaule_arriere": {
+   "nom": "Routine épaule arrière (priorité, recommandation du chirurgien)",
+   "duree_min": 15,
+   "jours": [
+    "mardi",
+    "vendredi"
+   ],
+   "exercices": [
+    {
+     "nom": "Rotation externe coude au corps (élastique, ou couché sur le côté avec haltère léger)",
+     "series": 3,
+     "reps": "15 par bras"
+    },
+    {
+     "nom": "Oiseau (buste penché, bras qui s'ouvrent, pouces vers le haut)",
+     "series": 3,
+     "reps": "12"
+    },
+    {
+     "nom": "Face pull à l'élastique, mains à hauteur des oreilles",
+     "series": 3,
+     "reps": "15"
+    },
+    {
+     "nom": "Y-T-W allongé sur le ventre",
+     "series": 2,
+     "reps": "10 de chaque lettre"
+    },
+    {
+     "nom": "Rowing un bras en serrant l'omoplate",
+     "series": 3,
+     "reps": "12 par bras"
+    },
+    {
+     "nom": "Glissés au mur, omoplates basses",
+     "series": 2,
+     "reps": "12"
+    }
+   ],
+   "progression": {
+    "1": "Élastique léger ou 1 kg, tempo 2 s montée / 3 s descente",
+    "2": "Élastique moyen ou 2–3 kg, dernière répétition difficile",
+    "3": "Même charge + rotation externe bras à 90° (position de service), descente en 4 s",
+    "4": "Même charge, 2 séries"
+   },
+   "regle": "Douleur 0–2/10 maximum pendant et après ; au-delà, baisser la charge et en parler au kiné."
+  },
+  "tibia": {
+   "nom": "Protocole tibia (périostite)",
+   "duree_min": 10,
+   "jours": [
+    "mardi",
+    "vendredi",
+    "après séances jambes"
+   ],
+   "exercices": [
+    {
+     "nom": "Montées sur pointes jambe tendue sur une marche, descente en 3 s",
+     "series": 3,
+     "reps": "15"
+    },
+    {
+     "nom": "Montées sur pointes genou fléchi (soléaire)",
+     "series": 3,
+     "reps": "15"
+    },
+    {
+     "nom": "Relevés de pointe de pied (tibial antérieur), dos au mur",
+     "series": 3,
+     "reps": "20"
+    },
+    {
+     "nom": "Marche sur les talons puis sur les pointes",
+     "series": 2,
+     "reps": "20 m"
+    },
+    {
+     "nom": "Serviette ramassée avec les orteils",
+     "series": 1,
+     "reps": "1 min par pied"
+    },
+    {
+     "nom": "Rouleau sur les mollets (pas sur l'os)",
+     "series": 1,
+     "reps": "1 min par jambe"
+    }
+   ],
+   "regles": [
+    "Ne jamais augmenter course + sauts de plus de 10 % par semaine",
+    "Douleur ≤ 2/10 et disparue le lendemain : on continue ; au-delà : vélo 3–5 jours à la place de la course et des sauts",
+    "Douleur sur un point précis de l'os, au repos ou la nuit : arrêt et avis médical",
+    "Courir sur herbe, chemin ou terre battue"
+   ]
+  },
+  "epaule_coude": {
+   "nom": "Protocole épaule/coude (dans les séances B1/B2)",
+   "exercices": [
+    {
+     "nom": "Rotation externe coude au corps",
+     "series": 3,
+     "reps": "15"
+    },
+    {
+     "nom": "Rotation externe bras à 90°",
+     "series": 3,
+     "reps": "12"
+    },
+    {
+     "nom": "Y-T-W",
+     "series": 2,
+     "reps": "10"
+    },
+    {
+     "nom": "Face pull",
+     "series": 3,
+     "reps": "15"
+    },
+    {
+     "nom": "Extension du poignet en excentrique (descente 4 s, 1–2 kg)",
+     "series": 3,
+     "reps": "15"
+    },
+    {
+     "nom": "Pronation-supination avec un marteau",
+     "series": 2,
+     "reps": "15"
+    }
+   ]
+  },
+  "mobilite_vendredi": {
+   "nom": "Mobilité du vendredi",
+   "duree_min": 20,
+   "exercices": [
+    {
+     "nom": "Genou vers le mur, talon au sol (cheville)",
+     "series": 2,
+     "reps": "10 par jambe"
+    },
+    {
+     "nom": "90/90 hanches au sol",
+     "series": 1,
+     "reps": "8 bascules"
+    },
+    {
+     "nom": "Fente avant avec rotation du buste",
+     "series": 1,
+     "reps": "6 par côté"
+    },
+    {
+     "nom": "Balancers de jambe avant-arrière",
+     "series": 1,
+     "reps": "10 par jambe"
+    },
+    {
+     "nom": "Rotation thoracique à quatre pattes",
+     "series": 1,
+     "reps": "8 par côté"
+    },
+    {
+     "nom": "Passages d'épaules à l'élastique ou au bâton",
+     "series": 1,
+     "reps": "10"
+    }
+   ]
+  },
+  "etirements_soir": {
+   "nom": "Étirements quotidiens (10 min, chaque soir, jamais juste avant un effort intense)",
+   "exercices": [
+    {
+     "nom": "Mollets jambe tendue puis genou fléchi, contre un mur",
+     "series": 2,
+     "reps": "30 s par jambe"
+    },
+    {
+     "nom": "Fléchisseurs de hanche en fente basse",
+     "series": 2,
+     "reps": "30 s par côté"
+    },
+    {
+     "nom": "Ischio-jambiers, jambe sur une marche",
+     "series": 2,
+     "reps": "30 s"
+    },
+    {
+     "nom": "Quadriceps debout",
+     "series": 1,
+     "reps": "30 s par jambe"
+    },
+    {
+     "nom": "Fessiers (pigeon ou cheville sur le genou)",
+     "series": 1,
+     "reps": "30 s par côté"
+    },
+    {
+     "nom": "Rotation du haut du dos allongé sur le côté",
+     "series": 1,
+     "reps": "8 par côté"
+    },
+    {
+     "nom": "Avant-bras, paume vers le sol",
+     "series": 2,
+     "reps": "20 s"
+    },
+    {
+     "nom": "Pectoraux dans l'encadrement d'une porte",
+     "series": 1,
+     "reps": "30 s"
+    }
+   ]
+  },
+  "echauffement": {
+   "nom": "Échauffement avant chaque séance (10 min)",
+   "etapes": [
+    "Vélo ou corde à sauter légère 3 min",
+    "Mobilité hanches et chevilles",
+    "Rotations d'épaules à l'élastique",
+    "2 accélérations progressives"
+   ]
+  }
+ },
+ "tests": [
+  {
+   "nom": "Saut en longueur sans élan",
+   "unite": "cm",
+   "protocole": "Meilleur de 3 essais"
+  },
+  {
+   "nom": "Sprint 10 m",
+   "unite": "s",
+   "protocole": "Départ arrêté, chronométré au téléphone"
+  },
+  {
+   "nom": "Test araignée",
+   "unite": "s",
+   "protocole": "5 balles autour du T, aller-retour à chacune"
+  },
+  {
+   "nom": "Gainage planche",
+   "unite": "s",
+   "protocole": "Jusqu'à perte de la position"
+  },
+  {
+   "nom": "Mollets sur une jambe",
+   "unite": "répétitions",
+   "protocole": "Par jambe ; écart > 20 % = une série de plus sur la jambe faible"
+  }
+ ],
+ "dates_tests": [
+  "2026-12-17",
+  "2027-01-12",
+  "2027-02-09",
+  "2027-03-09",
+  "2027-03-30"
+ ],
+ "jours": [
+  {
+   "date": "2026-12-17",
+   "jour": "jeudi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Tests + Haut du corps 2",
+   "seances": [
+    "Tests de départ + Séance B2 volume – pompes inclinées 3×10, rowing un bras 3×12, élévations latérales légères 3×12, curl marteau 3×12, gainage latéral 3×30 s + routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "jour": "vendredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "jour": "samedi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – côtes",
+   "seances": [
+    "Séance C – côtes en marche rapide 30 min + 6 accélérations progressives"
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "jour": "dimanche",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude"
+   ]
+  },
+  {
+   "date": "2026-12-21",
+   "jour": "lundi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis libre ou vélo (vacances)",
+   "seances": [
+    "Pas d'entraînement (vacances de Noël) – tennis libre si partenaire, sinon 30 min de vélo tranquille"
+   ]
+  },
+  {
+   "date": "2026-12-22",
+   "jour": "mardi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A – squat gobelet, fente arrière, pont fessier, mollets + protocole tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2026-12-23",
+   "jour": "mercredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course/marche 2 min / 1 min sur herbe ou chemin, ou vélo/natation",
+    "Séance B2 volume – pompes inclinées 3×10, rowing un bras 3×12, élévations latérales légères 3×12, curl marteau 3×12, gainage latéral 3×30 s, rotations externes"
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "jour": "jeudi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "jour": "vendredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "jour": "samedi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – côtes",
+   "seances": [
+    "Séance C – côtes en marche rapide 30 min + 6 accélérations progressives"
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "jour": "dimanche",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude"
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "jour": "lundi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis libre ou vélo (vacances)",
+   "seances": [
+    "Pas d'entraînement (vacances de Noël) – tennis libre si partenaire, sinon 30 min de vélo tranquille"
+   ]
+  },
+  {
+   "date": "2026-12-29",
+   "jour": "mardi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A – squat gobelet, fente arrière, pont fessier, mollets + protocole tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2026-12-30",
+   "jour": "mercredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course/marche 2 min / 1 min sur herbe ou chemin, ou vélo/natation",
+    "Séance B2 volume – pompes inclinées 3×10, rowing un bras 3×12, élévations latérales légères 3×12, curl marteau 3×12, gainage latéral 3×30 s, rotations externes"
+   ]
+  },
+  {
+   "date": "2026-12-31",
+   "jour": "jeudi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-01-01",
+   "jour": "vendredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-01-02",
+   "jour": "samedi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – côtes",
+   "seances": [
+    "Séance C – côtes en marche rapide 30 min + 6 accélérations progressives"
+   ]
+  },
+  {
+   "date": "2027-01-03",
+   "jour": "dimanche",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-01-04",
+   "jour": "lundi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-01-05",
+   "jour": "mardi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière (allégé)",
+   "seances": [
+    "Séance A – squat gobelet, fente arrière, pont fessier, mollets + protocole tibia – volume réduit (2 séries)",
+    "routine épaule arrière 15 min (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-01-06",
+   "jour": "mercredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2 (allégé)",
+   "seances": [
+    "Cardio doux 20–25 min, vélo ou course souple – semaine allégée",
+    "Séance B2 volume – pompes inclinées 3×10, rowing un bras 3×12, élévations latérales légères 3×12, curl marteau 3×12, gainage latéral 3×30 s, rotations externes – 2 séries"
+   ]
+  },
+  {
+   "date": "2027-01-07",
+   "jour": "jeudi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-01-08",
+   "jour": "vendredi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-01-09",
+   "jour": "samedi",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Séance C – côtes (allégé)",
+   "seances": [
+    "Séance C – côtes en marche rapide 20 min – volume réduit"
+   ]
+  },
+  {
+   "date": "2027-01-10",
+   "jour": "dimanche",
+   "bloc": 1,
+   "bloc_nom": "Fondations",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force) (allégé)",
+   "seances": [
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude – volume réduit (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-01-11",
+   "jour": "lundi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-01-12",
+   "jour": "mardi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Tests + Jambes + épaule arrière",
+   "seances": [
+    "Tests de fin de bloc + Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-01-13",
+   "jour": "mercredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course continue sur terrain souple, ou vélo/natation",
+    "Séance B2 volume – développé haltères incliné 3×10, tirage horizontal 3×12, face pull 3×15, extension triceps + curl 3×12, avant-bras excentrique 3×15"
+   ]
+  },
+  {
+   "date": "2027-01-14",
+   "jour": "jeudi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-01-15",
+   "jour": "vendredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-01-16",
+   "jour": "samedi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – fractionné",
+   "seances": [
+    "Séance C – 6 × 3 min allure soutenue / 1 min 30 lent (vélo ou course sur terrain souple) + 6 accélérations"
+   ]
+  },
+  {
+   "date": "2027-01-17",
+   "jour": "dimanche",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-01-18",
+   "jour": "lundi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-01-19",
+   "jour": "mardi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-01-20",
+   "jour": "mercredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course continue sur terrain souple, ou vélo/natation",
+    "Séance B2 volume – développé haltères incliné 3×10, tirage horizontal 3×12, face pull 3×15, extension triceps + curl 3×12, avant-bras excentrique 3×15"
+   ]
+  },
+  {
+   "date": "2027-01-21",
+   "jour": "jeudi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-01-22",
+   "jour": "vendredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-01-23",
+   "jour": "samedi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – fractionné",
+   "seances": [
+    "Séance C – 6 × 3 min allure soutenue / 1 min 30 lent (vélo ou course sur terrain souple) + 6 accélérations"
+   ]
+  },
+  {
+   "date": "2027-01-24",
+   "jour": "dimanche",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-01-25",
+   "jour": "lundi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-01-26",
+   "jour": "mardi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-01-27",
+   "jour": "mercredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course continue sur terrain souple, ou vélo/natation",
+    "Séance B2 volume – développé haltères incliné 3×10, tirage horizontal 3×12, face pull 3×15, extension triceps + curl 3×12, avant-bras excentrique 3×15"
+   ]
+  },
+  {
+   "date": "2027-01-28",
+   "jour": "jeudi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-01-29",
+   "jour": "vendredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-01-30",
+   "jour": "samedi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – fractionné",
+   "seances": [
+    "Séance C – 6 × 3 min allure soutenue / 1 min 30 lent (vélo ou course sur terrain souple) + 6 accélérations"
+   ]
+  },
+  {
+   "date": "2027-01-31",
+   "jour": "dimanche",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-02-01",
+   "jour": "lundi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-02-02",
+   "jour": "mardi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière (allégé)",
+   "seances": [
+    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia – volume réduit (2 séries)",
+    "routine épaule arrière 15 min (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-02-03",
+   "jour": "mercredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2 (allégé)",
+   "seances": [
+    "Cardio doux 20–25 min, vélo ou course souple – semaine allégée",
+    "Séance B2 volume – développé haltères incliné 3×10, tirage horizontal 3×12, face pull 3×15, extension triceps + curl 3×12, avant-bras excentrique 3×15 – 2 séries"
+   ]
+  },
+  {
+   "date": "2027-02-04",
+   "jour": "jeudi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-02-05",
+   "jour": "vendredi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-02-06",
+   "jour": "samedi",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Séance C – fractionné (allégé)",
+   "seances": [
+    "Séance C – 4 × 3 min soutenu / 1 min 30 lent – volume réduit"
+   ]
+  },
+  {
+   "date": "2027-02-07",
+   "jour": "dimanche",
+   "bloc": 2,
+   "bloc_nom": "Force",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force) (allégé)",
+   "seances": [
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude – volume réduit (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-02-08",
+   "jour": "lundi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis libre ou vélo (vacances)",
+   "seances": [
+    "Pas d'entraînement (vacances d'hiver) – tennis libre si partenaire, sinon 30 min de vélo tranquille"
+   ]
+  },
+  {
+   "date": "2027-02-09",
+   "jour": "mardi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Tests + Jambes + épaule arrière",
+   "seances": [
+    "Tests de fin de bloc + Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-02-10",
+   "jour": "mercredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course sur terrain souple, ou vélo/natation",
+    "Séance B2 volume – rowing 3×10, pompes 3×12, Y-T-W 2×10, curl marteau 3×12, gainage anti-rotation 3×10, rotations externes"
+   ]
+  },
+  {
+   "date": "2027-02-11",
+   "jour": "jeudi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-02-12",
+   "jour": "vendredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-02-13",
+   "jour": "samedi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – sprints",
+   "seances": [
+    "Séance C – sprints 5 et 10 m ×8, navettes ×6, puis 10 × 15 s vite / 15 s lent"
+   ]
+  },
+  {
+   "date": "2027-02-14",
+   "jour": "dimanche",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force/puissance – médecine-ball rotatif 4×6/côté, pompes explosives 3×6, rowing lourd 4×6, tractions 3×max + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-02-15",
+   "jour": "lundi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis libre ou vélo (vacances)",
+   "seances": [
+    "Pas d'entraînement (vacances d'hiver) – tennis libre si partenaire, sinon 30 min de vélo tranquille"
+   ]
+  },
+  {
+   "date": "2027-02-16",
+   "jour": "mardi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-02-17",
+   "jour": "mercredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course sur terrain souple, ou vélo/natation",
+    "Séance B2 volume – rowing 3×10, pompes 3×12, Y-T-W 2×10, curl marteau 3×12, gainage anti-rotation 3×10, rotations externes"
+   ]
+  },
+  {
+   "date": "2027-02-18",
+   "jour": "jeudi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-02-19",
+   "jour": "vendredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-02-20",
+   "jour": "samedi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – sprints",
+   "seances": [
+    "Séance C – sprints 5 et 10 m ×8, navettes ×6, puis 10 × 15 s vite / 15 s lent"
+   ]
+  },
+  {
+   "date": "2027-02-21",
+   "jour": "dimanche",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force/puissance – médecine-ball rotatif 4×6/côté, pompes explosives 3×6, rowing lourd 4×6, tractions 3×max + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-02-22",
+   "jour": "lundi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-02-23",
+   "jour": "mardi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-02-24",
+   "jour": "mercredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30–40 min : course sur terrain souple, ou vélo/natation",
+    "Séance B2 volume – rowing 3×10, pompes 3×12, Y-T-W 2×10, curl marteau 3×12, gainage anti-rotation 3×10, rotations externes"
+   ]
+  },
+  {
+   "date": "2027-02-25",
+   "jour": "jeudi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-02-26",
+   "jour": "vendredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-02-27",
+   "jour": "samedi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – sprints",
+   "seances": [
+    "Séance C – sprints 5 et 10 m ×8, navettes ×6, puis 10 × 15 s vite / 15 s lent"
+   ]
+  },
+  {
+   "date": "2027-02-28",
+   "jour": "dimanche",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 force/puissance – médecine-ball rotatif 4×6/côté, pompes explosives 3×6, rowing lourd 4×6, tractions 3×max + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-03-01",
+   "jour": "lundi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-03-02",
+   "jour": "mardi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière (allégé)",
+   "seances": [
+    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia – volume réduit (2 séries)",
+    "routine épaule arrière 15 min (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-03-03",
+   "jour": "mercredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2 (allégé)",
+   "seances": [
+    "Cardio doux 20–25 min, vélo ou course souple – semaine allégée",
+    "Séance B2 volume – rowing 3×10, pompes 3×12, Y-T-W 2×10, curl marteau 3×12, gainage anti-rotation 3×10, rotations externes – 2 séries"
+   ]
+  },
+  {
+   "date": "2027-03-04",
+   "jour": "jeudi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-03-05",
+   "jour": "vendredi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-03-06",
+   "jour": "samedi",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Séance C – sprints (allégé)",
+   "seances": [
+    "Séance C – sprints 5 et 10 m ×4, navettes ×3, puis 6 × 15 s / 15 s – volume réduit"
+   ]
+  },
+  {
+   "date": "2027-03-07",
+   "jour": "dimanche",
+   "bloc": 3,
+   "bloc_nom": "Puissance et vitesse",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force) (allégé)",
+   "seances": [
+    "Séance B1 force/puissance – médecine-ball rotatif 4×6/côté, pompes explosives 3×6, rowing lourd 4×6, tractions 3×max + épaule/coude – volume réduit (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-03-08",
+   "jour": "lundi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-03-09",
+   "jour": "mardi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Tests + Jambes + épaule arrière",
+   "seances": [
+    "Tests de fin de bloc + Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-03-10",
+   "jour": "mercredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30 min : course sur terrain souple, ou vélo/natation",
+    "Séance B2 courte – tirage 2×12, pompes 2×10, rotations externes et Y-T-W, gainage"
+   ]
+  },
+  {
+   "date": "2027-03-11",
+   "jour": "jeudi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-03-12",
+   "jour": "vendredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-03-13",
+   "jour": "samedi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – appuis court",
+   "seances": [
+    "Séance C sur le court – étoile 5 plots ×6, 4 coins ×6, puis 12 × 8 s / 20 s récup"
+   ]
+  },
+  {
+   "date": "2027-03-14",
+   "jour": "dimanche",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 1,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 entretien – médecine-ball 3×5/côté, rowing 3×6, tractions 2×max + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-03-15",
+   "jour": "lundi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-03-16",
+   "jour": "mardi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-03-17",
+   "jour": "mercredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30 min : course sur terrain souple, ou vélo/natation",
+    "Séance B2 courte – tirage 2×12, pompes 2×10, rotations externes et Y-T-W, gainage"
+   ]
+  },
+  {
+   "date": "2027-03-18",
+   "jour": "jeudi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-03-19",
+   "jour": "vendredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-03-20",
+   "jour": "samedi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – appuis court",
+   "seances": [
+    "Séance C sur le court – étoile 5 plots ×6, 4 coins ×6, puis 12 × 8 s / 20 s récup"
+   ]
+  },
+  {
+   "date": "2027-03-21",
+   "jour": "dimanche",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 2,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 entretien – médecine-ball 3×5/côté, rowing 3×6, tractions 2×max + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-03-22",
+   "jour": "lundi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-03-23",
+   "jour": "mardi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Jambes + épaule arrière",
+   "seances": [
+    "Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia",
+    "routine épaule arrière 15 min"
+   ]
+  },
+  {
+   "date": "2027-03-24",
+   "jour": "mercredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2",
+   "seances": [
+    "Cardio doux 30 min : course sur terrain souple, ou vélo/natation",
+    "Séance B2 courte – tirage 2×12, pompes 2×10, rotations externes et Y-T-W, gainage"
+   ]
+  },
+  {
+   "date": "2027-03-25",
+   "jour": "jeudi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-03-26",
+   "jour": "vendredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "mob",
+   "titre": "Mobilité + tibia + épaule",
+   "seances": [
+    "Mobilité 20 min + protocole tibia + routine épaule arrière 15 min ; tennis libre tranquille si partenaire"
+   ]
+  },
+  {
+   "date": "2027-03-27",
+   "jour": "samedi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "cardio",
+   "titre": "Séance C – appuis court",
+   "seances": [
+    "Séance C sur le court – étoile 5 plots ×6, 4 coins ×6, puis 12 × 8 s / 20 s récup"
+   ]
+  },
+  {
+   "date": "2027-03-28",
+   "jour": "dimanche",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 3,
+   "semaine_allegee": false,
+   "type": "renfo",
+   "titre": "Haut du corps 1 (force)",
+   "seances": [
+    "Séance B1 entretien – médecine-ball 3×5/côté, rowing 3×6, tractions 2×max + épaule/coude"
+   ]
+  },
+  {
+   "date": "2027-03-29",
+   "jour": "lundi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "tennis",
+   "titre": "Tennis au club",
+   "seances": [
+    "Entraînement tennis au club"
+   ]
+  },
+  {
+   "date": "2027-03-30",
+   "jour": "mardi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "renfo",
+   "titre": "Tests + Jambes + épaule arrière (affûtage)",
+   "seances": [
+    "Tests de fin de bloc + Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia – volume divisé par 2",
+    "routine épaule arrière 15 min (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-03-31",
+   "jour": "mercredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "cardio",
+   "titre": "Cardio doux + Haut du corps 2 (affûtage)",
+   "seances": [
+    "Cardio doux 20–25 min, vélo ou course souple – semaine allégée",
+    "Séance B2 courte – tirage 2×12, pompes 2×10, rotations externes et Y-T-W, gainage – 2 séries"
+   ]
+  },
+  {
+   "date": "2027-04-01",
+   "jour": "jeudi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "repos",
+   "titre": "Repos",
+   "seances": [
+    "Repos complet"
+   ]
+  },
+  {
+   "date": "2027-04-02",
+   "jour": "vendredi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "mob",
+   "titre": "Séance légère + épaule",
+   "seances": [
+    "Séance légère – 4 accélérations + mobilité + routine épaule arrière (2 séries)"
+   ]
+  },
+  {
+   "date": "2027-04-03",
+   "jour": "samedi",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "tennis",
+   "titre": "Tennis léger",
+   "seances": [
+    "Tennis léger 45 min + mobilité (rien de dur la veille du match)"
+   ]
+  },
+  {
+   "date": "2027-04-04",
+   "jour": "dimanche",
+   "bloc": 4,
+   "bloc_nom": "Spécifique tennis et affûtage",
+   "semaine_du_bloc": 4,
+   "semaine_allegee": true,
+   "type": "match",
+   "titre": "1re journée par équipes",
+   "seances": [
+    "1re journée des championnats par équipes (date à confirmer)"
+   ]
+  }
+ ]
+}
