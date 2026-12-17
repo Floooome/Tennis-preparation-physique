@@ -40,15 +40,19 @@ appliquer tant que vous n'avez pas répondu « Oui » :
 Le décalage se fait par semaines entières (pour garder lundi tennis, mardi jambes…). Les jours passés et
 la semaine en cours ne bougent jamais. « Annuler le dernier recalage » revient en arrière.
 
-## Mettre en ligne avec GitHub Pages
+## Mettre en ligne avec Vercel (gratuit, le dépôt peut rester privé)
 
-1. Sur github.com, ouvrez le dépôt → **Settings** → en bas, **Danger Zone** → **Change visibility** → **Make public**.
-2. **Settings** → **Pages** (menu de gauche) → *Source* : **Deploy from a branch** → choisissez la branche
-   et le dossier **/ (root)** → **Save**.
-3. Après 1 à 2 minutes, l'adresse s'affiche en haut de la page **Pages** :
-   https://floooome.github.io/tennis-preparation-physique/
+1. Allez sur https://vercel.com → **Sign Up** → **Continue with GitHub**.
+2. **Add New…** → **Project**. Si le dépôt n'apparaît pas : **Adjust GitHub App Permissions** →
+   autorisez Vercel à accéder à `Tennis-preparation-physique`.
+3. Cliquez **Import** à côté du dépôt. Réglages :
+   - *Framework Preset* : **Other** ;
+   - *Build Command*, *Output Directory*, *Install Command* : laissez vides (il n'y a rien à construire).
+4. **Deploy**. Après quelques secondes, Vercel affiche l'adresse du site
+   (du type `https://tennis-preparation-physique.vercel.app`).
 
-Chaque modification envoyée sur cette branche met le site à jour automatiquement (1 à 2 minutes).
+Chaque modification envoyée sur la branche **main** met le site à jour automatiquement.
+Les autres branches obtiennent une adresse d'aperçu séparée (pratique pour tester avant de publier).
 
 ## Installer sur le téléphone
 
