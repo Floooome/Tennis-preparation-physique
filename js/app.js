@@ -6,7 +6,7 @@
 //   #/routines/tibia/guide   → fiches et séance guidée
 //   #/suivi, #/reglages
 
-import { chargerProgramme, premierJour, dernierJour, appliquerRecalages, jourDuProgramme } from './programme.js';
+import { chargerProgramme, premierJour, dernierJour, appliquerRecalages } from './programme.js';
 import { demanderPersistance, stockageDisponible, reglages } from './store.js';
 import { aujourdhuiISO } from './dates.js';
 import { afficherJour } from './ecrans/aujourdhui.js';
@@ -15,7 +15,6 @@ import { afficherRoutines } from './ecrans/routines.js';
 import { afficherSuivi } from './ecrans/suivi.js';
 import { afficherReglages } from './ecrans/reglages.js';
 import { chargerIllustrations, activerVisionneuse } from './illustrations.js';
-import { chargerCharges, activerAideCharges } from './charges.js';
 
 const racine = document.getElementById('ecran');
 
@@ -68,7 +67,7 @@ function afficherErreur(e) {
 
 async function demarrer() {
   try {
-    await Promise.all([chargerProgramme(), chargerIllustrations(), chargerCharges()]);
+    await Promise.all([chargerProgramme(), chargerIllustrations()]);
     appliquerRecalages(reglages().recalages);
   } catch (e) {
     afficherErreur(e);
@@ -79,7 +78,6 @@ async function demarrer() {
   }
   demanderPersistance();
   activerVisionneuse();
-  activerAideCharges((iso) => Boolean(jourDuProgramme(iso)?.semaine_allegee));
   window.addEventListener('hashchange', () => {
     router();
     window.scrollTo(0, 0);

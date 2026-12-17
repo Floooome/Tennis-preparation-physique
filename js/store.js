@@ -5,8 +5,7 @@
 // {
 //   version: 1,
 //   jours: { "2026-12-17": { exos: { "s0i2": true, ... }, seances: { "0": true },
-//                            etirements: true, tibia: 1, epaule: 0, fatigue: 5, note: "...",
-//                            charges: { "rowing": 12, "squat": 40 } } },   // poids utilisés (kg)
+//                            etirements: true, tibia: 1, epaule: 0, fatigue: 5, note: "..." } },
 //   tests: {},      // résultats des tests physiques (écran Suivi, à venir)
 //   reglages: {}    // date du match, etc. (écran Réglages, à venir)
 // }

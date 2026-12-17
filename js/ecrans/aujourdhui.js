@@ -9,7 +9,6 @@ import { ajouterJours, aujourdhuiISO, formatLong, ecartJours } from '../dates.js
 import { alertes, blocAlertes } from '../bilan.js';
 import { esc, suivreDepliables, surGlisser } from '../ui.js';
 import { vignette } from '../illustrations.js';
-import { champsCharges, lirePoids } from '../charges.js';
 
 const TYPES_AVEC_ECHAUFFEMENT = ['renfo', 'cardio'];
 
@@ -145,7 +144,6 @@ function ligneExercice(iso, jour, item, cle, suivi) {
           </label>
           ${vignette(item.texte)}
         </div>
-        ${champsCharges(item.texte, iso, jour.bloc, suivi)}
       </li>`;
   }
 
@@ -248,10 +246,6 @@ function brancherEvenements(conteneur, racine, iso, jour, seances) {
     const el = e.target;
     const act = el.dataset.act;
     if (!act || act === 'texte') return;
-    if (act === 'charge' && Number.isNaN(lirePoids(el.value))) {
-      el.classList.add('invalide'); // ex. « douze » : on ne l'enregistre pas
-      return;
-    }
     majJour(iso, (j) => {
       if (act === 'exo' || act === 'sous') {
         j.exos[el.dataset.cle] = el.checked;
@@ -263,11 +257,6 @@ function brancherEvenements(conteneur, racine, iso, jour, seances) {
         j.seances[el.dataset.si] = el.checked;
       } else if (act === 'etirements') {
         j.etirements = el.checked;
-      } else if (act === 'charge') {
-        const kg = lirePoids(el.value);
-        j.charges ||= {};
-        if (kg == null) delete j.charges[el.dataset.id];
-        else j.charges[el.dataset.id] = kg;
       }
     });
     reafficher();
