@@ -299,44 +299,10 @@ button { font: inherit; color: inherit; }
 .echauffement ol { margin: 0; padding-left: 1.4em; }
 .echauffement li { padding: 3px 0; }
 
-/* ---------- Saisie rapide ---------- */
+/* ---------- Champs ---------- */
 
-.saisie h2 { margin-bottom: 4px; }
 .etiquette { display: block; margin: 12px 0 6px; font-weight: 700; }
 .etiquette small { font-weight: 400; color: var(--doux); }
-
-.echelle {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 6px;
-}
-@media (min-width: 460px) {
-  .echelle { grid-template-columns: repeat(11, 1fr); }
-}
-
-.note {
-  min-height: 46px;
-  border: 2px solid var(--bord);
-  border-radius: 10px;
-  background: #fff;
-  font-weight: 700;
-  font-size: 1.05rem;
-  cursor: pointer;
-}
-.note.choisie { color: #fff; }
-.note.choisie.ok { background: var(--ok); border-color: var(--ok); }
-.note.choisie.moyen { background: var(--moyen); border-color: var(--moyen); }
-.note.choisie.haut { background: var(--haut); border-color: var(--haut); }
-
-textarea {
-  width: 100%;
-  font: inherit;
-  padding: 10px;
-  border: 2px solid var(--bord);
-  border-radius: 10px;
-  resize: vertical;
-}
-.enregistre { margin: 4px 0 0; min-height: 1.2em; color: var(--ok); font-size: .85rem; }
 
 /* ---------- Calendrier ---------- */
 
@@ -483,10 +449,6 @@ textarea {
 .carte.info a { color: var(--accent); }
 .badge.repetee { background: #eef1f5; border-color: #6b7079; color: #333; }
 
-.alerte-carte { border-left: 8px solid var(--haut); background: #fff1f1; }
-.alerte-carte.moyen { border-left-color: var(--moyen); background: #fff7e8; }
-.alerte-carte h2 { font-size: 1.05rem; margin-bottom: 4px; }
-.alerte-carte p { margin: 0; }
 
 /* ---------- Routines ---------- */
 
@@ -561,35 +523,6 @@ textarea {
 .pastille-jour.repos .marque { border-color: #c4c8cf; color: var(--doux); }
 .pastille-jour.futur .marque { border-style: dashed; }
 .pastille-jour.auj .ini { text-decoration: underline 3px; }
-
-.graphe { position: relative; margin: 14px 0 6px; }
-.graphe figcaption { font-weight: 700; margin-bottom: 2px; }
-.graphe figcaption small { font-weight: 400; color: var(--doux); }
-.graphe svg { display: block; width: 100%; height: auto; touch-action: pan-y; overflow: visible; }
-.graphe .grille { stroke: #e3e6ea; stroke-width: 1; }
-.graphe .repere { stroke: #b9bec7; }
-.graphe .axe { font-size: 10px; fill: var(--doux); }
-.graphe .seuil { stroke: var(--haut); stroke-width: 1.2; stroke-dasharray: 4 3; }
-.graphe .seuil-texte { fill: var(--haut); font-weight: 700; }
-.graphe .ligne { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.graphe .point { stroke: #fff; stroke-width: 2; }
-.graphe .viseur { stroke: #8a909a; stroke-width: 1; }
-.graphe .etiquette-serie { font-size: 11px; font-weight: 700; fill: var(--texte); }
-.infobulle {
-  position: absolute; transform: translate(-50%, -100%);
-  background: var(--texte); color: #fff; font-size: .8rem; font-weight: 700;
-  padding: 5px 9px; border-radius: 8px; white-space: nowrap; pointer-events: none; z-index: 2;
-}
-.legende-graphe { display: flex; gap: 14px; margin: 2px 0; font-size: .85rem; }
-.legende-graphe span { display: inline-flex; align-items: center; gap: 5px; }
-.legende-graphe i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
-.point-alerte { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--haut); }
-
-.tableau-defile { overflow-x: auto; }
-.tableau { border-collapse: collapse; width: 100%; font-size: .85rem; }
-.tableau th, .tableau td { padding: 6px 8px; border-bottom: 1px solid #e3e6ea; text-align: left; vertical-align: top; }
-.tableau td:nth-child(2), .tableau td:nth-child(3), .tableau td:nth-child(4) { text-align: center; }
-
 
 /* ---------- Réglages ---------- */
 

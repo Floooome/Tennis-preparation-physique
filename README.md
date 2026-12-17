@@ -13,8 +13,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/app.js` | Démarrage et navigation entre les écrans |
 | `js/programme.js` | Lecture du programme et découpage des séances en exercices |
 | `js/store.js` | Enregistrement du suivi sur le téléphone |
-| `js/bilan.js` | Calculs partagés (séance faite ou non…) |
-| `js/graphique.js` | Les courbes (SVG, sans bibliothèque) |
+| `js/bilan.js` | Calculs partagés (séance faite ou non, compteurs) |
 | `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, routines, suivi, reglages |
 | `js/duree.js` | Durée affichée sous le nom de chaque séance (estimée quand le programme ne l'écrit pas) |
 | `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
@@ -26,7 +25,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 
 ## Où sont mes données ?
 
-Le suivi (cases cochées, douleurs, fatigue, notes) est enregistré **dans le navigateur du téléphone**.
+Le suivi (cases cochées) est enregistré **dans le navigateur du téléphone**.
 Il n'est envoyé nulle part. Dans « Réglages » : **Exporter mes données** télécharge un fichier JSON
 (à garder dans votre Drive ou à vous envoyer par e-mail) ; **Importer une sauvegarde** le recharge,
 par exemple sur un nouveau téléphone. Un rappel apparaît sur l'écran « Aujourd'hui » si le dernier

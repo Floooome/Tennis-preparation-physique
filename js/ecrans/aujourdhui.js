@@ -1,12 +1,11 @@
-// Écran « Aujourd'hui » : séance(s) du jour, cases à cocher, routines, étirements, saisie rapide.
+// Écran « Aujourd'hui » : séance(s) du jour, cases à cocher, routines, étirements.
 
 import {
-  jourDuProgramme, premierJour, dernierJour, vacances, titreJour,
+  jourDuProgramme, premierJour, dernierJour, vacances, nomSeance,
   couleurType, LIBELLES_TYPES, decouperSeance, routine,
 } from '../programme.js';
 import { suiviJour, majJour, reglages, aDesDonnees } from '../store.js';
 import { ajouterJours, aujourdhuiISO, formatLong, ecartJours } from '../dates.js';
-import { alertes, blocAlertes } from '../bilan.js';
 import { esc, suivreDepliables, surGlisser } from '../ui.js';
 import { vignette } from '../illustrations.js';
 import { dureeSeance } from '../duree.js';
@@ -61,13 +60,12 @@ export function afficherJour(conteneur, iso) {
       ${iso !== aujourdhui && jourDuProgramme(aujourdhui) ? '<button class="lien" data-aller="' + aujourdhui + '">↩ Revenir à aujourd\'hui</button>' : ''}
     </header>
 
-    ${iso === aujourdhui ? blocAlertes(alertes(aujourdhui)) + rappelSauvegarde(aujourdhui) : ''}
+    ${iso === aujourdhui ? rappelSauvegarde(aujourdhui) : ''}
     ${TYPES_AVEC_ECHAUFFEMENT.includes(jour.type) ? blocEchauffement(iso) : ''}
 
     ${seances.map((s, si) => carteSeance(iso, jour, s, si, suivi)).join('')}
 
     ${carteEtirements(iso, suivi)}
-    ${carteSaisie(suivi)}
   `;
 
   suivreDepliables(racine);
@@ -105,8 +103,7 @@ function blocEchauffement(iso) {
 function carteSeance(iso, jour, seance, si, suivi) {
   const couleur = couleurType(jour.type);
   const faite = !!suivi.seances?.[si];
-  let titre = seance.titre;
-  if (!titre) titre = jour.seances.length === 1 ? titreJour(jour) : seance.items[0].texte;
+  const titre = nomSeance(jour, si);
 
   if (jour.type === 'repos') {
     return `
@@ -223,31 +220,6 @@ function carteEtirements(iso, suivi) {
     </section>`;
 }
 
-function echelle(champ, min, max, valeur, seuil) {
-  let html = '';
-  for (let v = min; v <= max; v++) {
-    const niveau = v <= seuil ? 'ok' : v <= seuil + 3 ? 'moyen' : 'haut';
-    html += `<button type="button" class="note ${valeur === v ? 'choisie ' + niveau : ''}" data-act="note" data-champ="${champ}" data-val="${v}">${v}</button>`;
-  }
-  return `<div class="echelle" role="group">${html}</div>`;
-}
-
-function carteSaisie(suivi) {
-  return `
-    <section class="carte saisie">
-      <h2>Comment ça va ?</h2>
-      <p class="etiquette">Douleur tibia <small>(0 = aucune)</small></p>
-      ${echelle('tibia', 0, 10, suivi.tibia, 2)}
-      <p class="etiquette">Douleur épaule / coude</p>
-      ${echelle('epaule', 0, 10, suivi.epaule, 2)}
-      <p class="etiquette">Fatigue <small>(1 = en forme, 10 = épuisé)</small></p>
-      ${echelle('fatigue', 1, 10, suivi.fatigue, 4)}
-      <label class="etiquette" for="note-libre">Note</label>
-      <textarea id="note-libre" data-act="texte" rows="3" placeholder="Sensations, charges utilisées, sommeil…">${esc(suivi.note || '')}</textarea>
-      <p class="enregistre" aria-live="polite"></p>
-    </section>`;
-}
-
 // ---------- Réactions aux actions ----------
 
 function brancherEvenements(conteneur, racine, iso, jour, seances) {
@@ -274,7 +246,7 @@ function brancherEvenements(conteneur, racine, iso, jour, seances) {
   racine.addEventListener('change', (e) => {
     const el = e.target;
     const act = el.dataset.act;
-    if (!act || act === 'texte') return;
+    if (!act) return;
     majJour(iso, (j) => {
       if (act === 'exo' || act === 'sous') {
         j.exos[el.dataset.cle] = el.checked;
@@ -289,25 +261,5 @@ function brancherEvenements(conteneur, racine, iso, jour, seances) {
       }
     });
     reafficher();
-  });
-
-  racine.querySelectorAll('[data-act="note"]').forEach((b) => {
-    b.onclick = () => {
-      const champ = b.dataset.champ;
-      const v = Number(b.dataset.val);
-      majJour(iso, (j) => { j[champ] = j[champ] === v ? null : v; }); // retoucher = effacer
-      reafficher();
-    };
-  });
-
-  const zone = racine.querySelector('[data-act="texte"]');
-  const info = racine.querySelector('.enregistre');
-  let minuteur;
-  zone.addEventListener('input', () => {
-    clearTimeout(minuteur);
-    minuteur = setTimeout(() => {
-      majJour(iso, (j) => { j.note = zone.value; });
-      info.textContent = 'Note enregistrée ✓';
-    }, 400);
   });
 }

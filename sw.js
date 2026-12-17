@@ -5,7 +5,7 @@
 // Après avoir ajouté un fichier à l'application, ajoutez-le à la liste FICHIERS
 // et augmentez le numéro de VERSION.
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `prepa-tennis-${VERSION}`;
 const FICHIERS = [
   './',
@@ -25,7 +25,6 @@ const FICHIERS = [
   'js/ecrans/routines.js',
   'js/ecrans/suivi.js',
   'js/ecrans/reglages.js',
-  'js/graphique.js',
   'js/illustrations.js',
   'js/duree.js',
   'icons/icone.svg',

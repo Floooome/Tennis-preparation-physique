@@ -5,7 +5,7 @@
 // {
 //   version: 1,
 //   jours: { "2026-12-17": { exos: { "s0i2": true, ... }, seances: { "0": true },
-//                            etirements: true, tibia: 1, epaule: 0, fatigue: 5, note: "..." } },
+//                            etirements: true } },   // (tibia, epaule, fatigue, note : anciennes saisies, plus affichées)
 //   tests: {},      // ancien emplacement des tests physiques (plus utilisé)
 //   reglages: {}    // date du match, etc. (écran Réglages, à venir)
 // }

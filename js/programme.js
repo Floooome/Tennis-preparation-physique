@@ -101,6 +101,18 @@ export function titreJour(jour) {
   return jour.titre.replace(/^Tests \+ /, '');
 }
 
+// Nom d'une séance = nom du jour dans le calendrier.
+// Deux séances le même jour : « Jambes + épaule arrière (allégé) » → « Jambes (allégé) », « Épaule arrière (allégé) ».
+export function nomSeance(jour, si) {
+  const titre = titreJour(jour);
+  if (jour.seances.length === 1) return titre;
+  const m = titre.match(/^(.*?)((?:\s*\([^)]*\))*)$/); // sépare « (allégé) » du reste
+  const parties = m[1].split(' + ');
+  if (parties.length !== jour.seances.length) return titre;
+  const p = parties[si];
+  return p.charAt(0).toUpperCase() + p.slice(1) + m[2];
+}
+
 // Le JSON donne des noms de couleur ("bleu"...) ; on les traduit en couleurs lisibles au soleil.
 const TEINTES = {
   bleu: '#1d5fd1',
