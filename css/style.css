@@ -163,6 +163,13 @@ button { font: inherit; color: inherit; }
 
 .seance { border-left: 8px solid var(--c); }
 .seance h2 { margin-bottom: 6px; }
+.seance-depliable > summary { color: var(--texte); min-height: 52px; align-items: flex-start; }
+.seance-depliable > summary::before { color: var(--accent); padding-top: 2px; }
+.seance-entete { display: flex; flex-direction: column; gap: 2px; }
+.seance-nom { font-size: 1.15rem; font-weight: 800; }
+.seance-infos { font-size: .9rem; font-weight: 600; color: var(--doux); }
+.seance-ok { color: var(--ok); font-weight: 800; }
+.seance-depliable[open] > summary { margin-bottom: 4px; }
 .seance.est-faite { background: #f0faf2; }
 .seance.repos p { color: var(--doux); margin: 4px 0 0; }
 

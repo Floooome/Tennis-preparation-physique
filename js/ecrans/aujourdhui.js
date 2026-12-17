@@ -9,6 +9,7 @@ import { ajouterJours, aujourdhuiISO, formatLong, ecartJours } from '../dates.js
 import { alertes, blocAlertes } from '../bilan.js';
 import { esc, suivreDepliables, surGlisser } from '../ui.js';
 import { vignette } from '../illustrations.js';
+import { dureeSeance } from '../duree.js';
 
 const TYPES_AVEC_ECHAUFFEMENT = ['renfo', 'cardio'];
 
@@ -118,16 +119,46 @@ function carteSeance(iso, jour, seance, si, suivi) {
   }
 
   const items = seance.items.map((item, ii) => ligneExercice(iso, jour, item, `s${si}i${ii}`, suivi)).join('');
+  const duree = /\d\s*min\b/.test(titre) ? '' : dureeSeance(seance, jour); // déjà dans le nom
+  const { faits, total } = avancement(jour, seance, si, suivi);
+  const etat = faite ? '<span class="seance-ok">✓ Faite</span>' : total > 1 ? `${faits}/${total} exercices` : '';
   return `
     <section class="carte seance ${faite ? 'est-faite' : ''}" style="--c:${couleur}">
-      <h2>${esc(titre)}</h2>
-      ${seance.modifs.length ? `<p class="modif">⚠️ ${esc(seance.modifs.join(' · '))}</p>` : ''}
-      <ul class="exercices">${items}</ul>
-      <label class="case grande faite">
-        <input type="checkbox" data-act="seance" data-si="${si}" ${faite ? 'checked' : ''}>
-        <span>Séance faite</span>
-      </label>
+      <details class="depliable seance-depliable" data-id="${iso}-seance-${si}">
+        <summary>
+          <span class="seance-entete">
+            <span class="seance-nom">${esc(titre)}</span>
+            <span class="seance-infos">${duree ? `⏱ ${esc(duree)}` : ''}${duree && etat ? ' · ' : ''}${etat}</span>
+          </span>
+        </summary>
+        ${seance.modifs.length ? `<p class="modif">⚠️ ${esc(seance.modifs.join(' · '))}</p>` : ''}
+        <ul class="exercices">${items}</ul>
+        <label class="case grande faite">
+          <input type="checkbox" data-act="seance" data-si="${si}" ${faite ? 'checked' : ''}>
+          <span>Séance faite</span>
+        </label>
+      </details>
     </section>`;
+}
+
+// Nombre d'exercices cochés (les exercices d'une routine comptent un par un).
+function avancement(jour, seance, si, suivi) {
+  const exos = suivi.exos || {};
+  let faits = 0;
+  let total = 0;
+  seance.items.forEach((item, ii) => {
+    if (item.option) return;
+    const cle = `s${si}i${ii}`;
+    const r = item.routine ? routine(item.routine, jour.bloc) : null;
+    if (r && r.exercices.length) {
+      total += r.exercices.length;
+      faits += r.exercices.filter((_, k) => exos[`${cle}r${k}`]).length;
+    } else {
+      total++;
+      if (exos[cle]) faits++;
+    }
+  });
+  return { faits, total };
 }
 
 function ligneExercice(iso, jour, item, cle, suivi) {

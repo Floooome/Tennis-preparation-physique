@@ -16,6 +16,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/bilan.js` | Calculs partagés (séance faite ou non…) |
 | `js/graphique.js` | Les courbes (SVG, sans bibliothèque) |
 | `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, routines, suivi, reglages |
+| `js/duree.js` | Durée affichée sous le nom de chaque séance (estimée quand le programme ne l'écrit pas) |
 | `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
 | `data/illustrations.json` | Quel texte d'exercice → quelle image (liste « correspondances », dans l'ordre) |
 | `illustrations/photos/`, `illustrations/dessins/` | Les images (photos et dessins animés SVG) |
