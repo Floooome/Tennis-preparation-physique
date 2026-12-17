@@ -8,6 +8,7 @@ import { suiviJour, majJour, reglages, aDesDonnees } from '../store.js';
 import { ajouterJours, aujourdhuiISO, formatLong, ecartJours } from '../dates.js';
 import { alertes, blocAlertes } from '../bilan.js';
 import { esc, suivreDepliables, surGlisser } from '../ui.js';
+import { vignette } from '../illustrations.js';
 
 const TYPES_AVEC_ECHAUFFEMENT = ['renfo', 'cardio'];
 
@@ -98,7 +99,7 @@ function blocEchauffement(iso) {
   return `
     <details class="carte depliable echauffement" data-id="${iso}-echauffement">
       <summary>🔥 ${esc(r.nom)}</summary>
-      <ol>${r.exercices.map((e) => `<li>${esc(e.nom)}</li>`).join('')}</ol>
+      <ol>${r.exercices.map((e) => `<li><div class="ligne-exo"><span>${esc(e.nom)}</span>${vignette(e.nom)}</div></li>`).join('')}</ol>
     </details>`;
 }
 
@@ -136,10 +137,13 @@ function ligneExercice(iso, jour, item, cle, suivi) {
   if (!r || !r.exercices.length) {
     return `
       <li class="${item.option ? 'option' : ''}">
-        <label class="case">
-          <input type="checkbox" data-act="exo" data-cle="${cle}" ${exos[cle] ? 'checked' : ''}>
-          <span>${item.option ? '<em>En option :</em> ' : ''}${esc(item.texte)}</span>
-        </label>
+        <div class="ligne-exo">
+          <label class="case">
+            <input type="checkbox" data-act="exo" data-cle="${cle}" ${exos[cle] ? 'checked' : ''}>
+            <span>${item.option ? '<em>En option :</em> ' : ''}${esc(item.texte)}</span>
+          </label>
+          ${vignette(item.texte)}
+        </div>
       </li>`;
   }
 
@@ -158,10 +162,13 @@ function ligneExercice(iso, jour, item, cle, suivi) {
         <ul class="sous-exercices">
           ${r.exercices.map((e, k) => `
             <li>
-              <label class="case">
-                <input type="checkbox" data-act="sous" data-cle="${cle}r${k}" ${exos[`${cle}r${k}`] ? 'checked' : ''}>
-                <span>${esc(e.nom)}${e.series || e.reps ? `<small class="dose">${e.series ? `${e.series} × ` : ''}${esc(e.reps || '')}</small>` : ''}</span>
-              </label>
+              <div class="ligne-exo">
+                <label class="case">
+                  <input type="checkbox" data-act="sous" data-cle="${cle}r${k}" ${exos[`${cle}r${k}`] ? 'checked' : ''}>
+                  <span>${esc(e.nom)}${e.series || e.reps ? `<small class="dose">${e.series ? `${e.series} × ` : ''}${esc(e.reps || '')}</small>` : ''}</span>
+                </label>
+                ${vignette(e.nom)}
+              </div>
             </li>`).join('')}
         </ul>
         ${r.regles.length ? `<ul class="regles">${r.regles.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
@@ -181,7 +188,7 @@ function carteEtirements(iso, suivi) {
         <summary>Voir les étirements</summary>
         <p class="aide">${esc(r.nom)}</p>
         <ul class="liste-simple">
-          ${r.exercices.map((e) => `<li>${esc(e.nom)} <small class="dose">${e.series} × ${esc(e.reps)}</small></li>`).join('')}
+          ${r.exercices.map((e) => `<li><div class="ligne-exo"><span>${esc(e.nom)} <small class="dose">${e.series} × ${esc(e.reps)}</small></span>${vignette(e.nom)}</div></li>`).join('')}
         </ul>
       </details>
     </section>`;

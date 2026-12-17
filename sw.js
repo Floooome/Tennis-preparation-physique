@@ -5,7 +5,7 @@
 // Après avoir ajouté un fichier à l'application, ajoutez-le à la liste FICHIERS
 // et augmentez le numéro de VERSION.
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `prepa-tennis-${VERSION}`;
 const FICHIERS = [
   './',
@@ -13,6 +13,7 @@ const FICHIERS = [
   'css/style.css',
   'manifest.webmanifest',
   'data/programme-tennis-2027.json',
+  'data/illustrations.json',
   'js/app.js',
   'js/bilan.js',
   'js/dates.js',
@@ -25,14 +26,31 @@ const FICHIERS = [
   'js/ecrans/suivi.js',
   'js/ecrans/reglages.js',
   'js/graphique.js',
+  'js/illustrations.js',
   'icons/icone.svg',
   'icons/icone-180.png',
   'icons/icone-192.png',
   'icons/icone-512.png',
 ];
 
+// Les images des exercices sont listées dans data/illustrations.json : on les garde aussi.
+async function imagesDesExercices() {
+  try {
+    const rep = await fetch('data/illustrations.json');
+    const d = await rep.json();
+    return [...new Set(Object.values(d.catalogue).flatMap((i) => i.images))];
+  } catch (e) {
+    return [];
+  }
+}
+
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FICHIERS)).then(() => self.skipWaiting()));
+  e.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.addAll(FICHIERS);
+    await cache.addAll(await imagesDesExercices());
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (e) => {

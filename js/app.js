@@ -14,6 +14,7 @@ import { afficherCalendrier } from './ecrans/calendrier.js';
 import { afficherRoutines } from './ecrans/routines.js';
 import { afficherSuivi } from './ecrans/suivi.js';
 import { afficherReglages } from './ecrans/reglages.js';
+import { chargerIllustrations, activerVisionneuse } from './illustrations.js';
 
 const racine = document.getElementById('ecran');
 
@@ -66,7 +67,7 @@ function afficherErreur(e) {
 
 async function demarrer() {
   try {
-    await chargerProgramme();
+    await Promise.all([chargerProgramme(), chargerIllustrations()]);
     appliquerRecalages(reglages().recalages);
   } catch (e) {
     afficherErreur(e);
@@ -76,6 +77,7 @@ async function demarrer() {
     document.getElementById('alerte-stockage').hidden = false;
   }
   demanderPersistance();
+  activerVisionneuse();
   window.addEventListener('hashchange', () => {
     router();
     window.scrollTo(0, 0);

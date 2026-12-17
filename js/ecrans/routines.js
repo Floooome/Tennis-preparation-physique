@@ -8,6 +8,7 @@ import { programme, routine, jourDuProgramme, premierJour, dernierJour, decouper
 import { majJour, reglages, majReglages } from '../store.js';
 import { aujourdhuiISO } from '../dates.js';
 import { esc } from '../ui.js';
+import { vignette, illustrationGrande } from '../illustrations.js';
 
 const ORDRE = ['epaule_arriere', 'tibia', 'epaule_coude', 'mobilite_vendredi', 'etirements_soir', 'echauffement'];
 const ICONES = {
@@ -79,7 +80,7 @@ function ficheRoutine(racine, cle) {
       <h2>Exercices</h2>
       <ol class="fiche-exercices">
         ${r.exercices.map((e) => `
-          <li><span>${esc(e.nom)}</span>${e.series || e.reps ? `<strong class="dose-fiche">${e.series ? `${e.series} × ` : ''}${esc(e.reps || '')}</strong>` : ''}</li>`).join('')}
+          <li><div class="ligne-exo"><span>${esc(e.nom)}${e.series || e.reps ? `<strong class="dose-fiche">${e.series ? `${e.series} × ` : ''}${esc(e.reps || '')}</strong>` : ''}</span>${vignette(e.nom)}</div></li>`).join('')}
       </ol>
     </section>
     ${r.regles.length ? `
@@ -250,6 +251,7 @@ function seanceGuidee(racine, cle) {
           <button class="bouton large" data-g="passer">Passer la récupération ›</button>
         </section>` : `
         <section class="carte guide">
+          ${illustrationGrande(e.nom)}
           <h1>${esc(e.nom)}</h1>
           <p class="serie">Série ${st.serie} / ${e.series}</p>
           ${e.reps ? `<p class="reps">${esc(e.reps)}</p>` : ''}

@@ -16,6 +16,10 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/bilan.js` | Calculs partagés (séance faite ou non…) |
 | `js/graphique.js` | Les courbes (SVG, sans bibliothèque) |
 | `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, routines, suivi, reglages |
+| `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
+| `data/illustrations.json` | Quel texte d'exercice → quelle image (liste « correspondances », dans l'ordre) |
+| `illustrations/photos/`, `illustrations/dessins/` | Les images (photos et dessins animés SVG) |
+| `outils/` | Scripts pour refaire les images (pas utilisés par l'application) |
 | `sw.js` | Fonctionnement hors connexion |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
 
@@ -29,6 +33,20 @@ export date de plus de 7 jours.
 
 ⚠️ Sur iPhone, installez l'application sur l'écran d'accueil (voir plus bas) : Safari peut effacer
 les données des sites ouverts seulement dans le navigateur s'ils ne sont pas utilisés pendant plusieurs jours.
+
+## Les illustrations d'exercices
+
+À côté de chaque exercice, une vignette montre le mouvement ; un toucher l'agrandit.
+- **Photos** : deux positions (départ / arrivée) qui alternent toutes les 1,2 s.
+  Source : [free-exercise-db](https://github.com/yuhonas/free-exercise-db), domaine public.
+- **Dessins** : petits bonshommes animés (SVG, boucle de 2–3 s) pour les exercices de mobilité,
+  le protocole tibia, les étirements et les déplacements sur le court ; image fixe quand il n'y a
+  rien à bouger (posture tenue).
+
+Pour changer l'image d'un exercice : dans `data/illustrations.json`, ajoutez ou modifiez une ligne de
+`correspondances` (un morceau du texte de l'exercice → un identifiant du `catalogue`). La première
+correspondance trouvée l'emporte, donc les plus précises sont en haut.
+Refaire les images : `node outils/dessins.mjs` (dessins) et `bash outils/photos.sh` (photos, demande ImageMagick).
 
 ## Changer la date du match
 

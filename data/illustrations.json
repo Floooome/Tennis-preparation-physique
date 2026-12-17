@@ -1,0 +1,850 @@
+{
+ "_aide": "Associe le texte d'un exercice à une illustration. « correspondances » est lu dans l'ordre : le premier motif trouvé dans le texte (en minuscules) gagne, puis il est retiré du texte avant de chercher les suivants. « catalogue » liste les images : 2 photos = animation (départ / arrivée), 1 image = image fixe, un .svg = dessin (animé ou non).",
+ "credits": {
+  "photo": "Photo : free-exercise-db (domaine public)",
+  "dessin": "Dessin : Prépa tennis"
+ },
+ "catalogue": {
+  "pompes-inclinees": {
+   "images": [
+    "illustrations/photos/pompes-inclinees-0.jpg",
+    "illustrations/photos/pompes-inclinees-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "rowing-un-bras": {
+   "images": [
+    "illustrations/photos/rowing-un-bras-0.jpg",
+    "illustrations/photos/rowing-un-bras-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "elevations-laterales": {
+   "images": [
+    "illustrations/photos/elevations-laterales-0.jpg",
+    "illustrations/photos/elevations-laterales-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "curl-marteau": {
+   "images": [
+    "illustrations/photos/curl-marteau-0.jpg",
+    "illustrations/photos/curl-marteau-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "gainage-lateral": {
+   "images": [
+    "illustrations/photos/gainage-lateral-1.jpg"
+   ],
+   "anime": false,
+   "source": "photo"
+  },
+  "pompes": {
+   "images": [
+    "illustrations/photos/pompes-0.jpg",
+    "illustrations/photos/pompes-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "rowing-assis": {
+   "images": [
+    "illustrations/photos/rowing-assis-0.jpg",
+    "illustrations/photos/rowing-assis-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "face-pull": {
+   "images": [
+    "illustrations/photos/face-pull-0.jpg",
+    "illustrations/photos/face-pull-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "planche": {
+   "images": [
+    "illustrations/photos/planche-1.jpg"
+   ],
+   "anime": false,
+   "source": "photo"
+  },
+  "squat-gobelet": {
+   "images": [
+    "illustrations/photos/squat-gobelet-0.jpg",
+    "illustrations/photos/squat-gobelet-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "fente-arriere": {
+   "images": [
+    "illustrations/photos/fente-arriere-0.jpg",
+    "illustrations/photos/fente-arriere-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "pont-fessier": {
+   "images": [
+    "illustrations/photos/pont-fessier-0.jpg",
+    "illustrations/photos/pont-fessier-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "mollets": {
+   "images": [
+    "illustrations/photos/mollets-0.jpg",
+    "illustrations/photos/mollets-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "squat": {
+   "images": [
+    "illustrations/photos/squat-0.jpg",
+    "illustrations/photos/squat-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "souleve-jambes-tendues": {
+   "images": [
+    "illustrations/photos/souleve-jambes-tendues-0.jpg",
+    "illustrations/photos/souleve-jambes-tendues-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "fente-bulgare": {
+   "images": [
+    "illustrations/photos/fente-bulgare-0.jpg",
+    "illustrations/photos/fente-bulgare-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "developpe-incline": {
+   "images": [
+    "illustrations/photos/developpe-incline-0.jpg",
+    "illustrations/photos/developpe-incline-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "extension-triceps": {
+   "images": [
+    "illustrations/photos/extension-triceps-0.jpg",
+    "illustrations/photos/extension-triceps-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "curl": {
+   "images": [
+    "illustrations/photos/curl-0.jpg",
+    "illustrations/photos/curl-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "extension-poignet": {
+   "images": [
+    "illustrations/photos/extension-poignet-0.jpg",
+    "illustrations/photos/extension-poignet-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "tractions": {
+   "images": [
+    "illustrations/photos/tractions-0.jpg",
+    "illustrations/photos/tractions-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "pallof": {
+   "images": [
+    "illustrations/photos/pallof-1.jpg"
+   ],
+   "anime": false,
+   "source": "photo"
+  },
+  "squat-saute": {
+   "images": [
+    "illustrations/photos/squat-saute-0.jpg",
+    "illustrations/photos/squat-saute-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "saut-sans-elan": {
+   "images": [
+    "illustrations/photos/saut-sans-elan-0.jpg",
+    "illustrations/photos/saut-sans-elan-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "medecine-ball": {
+   "images": [
+    "illustrations/photos/medecine-ball-0.jpg",
+    "illustrations/photos/medecine-ball-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "pompes-explosives": {
+   "images": [
+    "illustrations/photos/pompes-explosives-0.jpg",
+    "illustrations/photos/pompes-explosives-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "rotation-externe-elastique": {
+   "images": [
+    "illustrations/photos/rotation-externe-elastique-0.jpg",
+    "illustrations/photos/rotation-externe-elastique-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "rotation-externe-couche": {
+   "images": [
+    "illustrations/photos/rotation-externe-couche-0.jpg",
+    "illustrations/photos/rotation-externe-couche-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "oiseau": {
+   "images": [
+    "illustrations/photos/oiseau-0.jpg",
+    "illustrations/photos/oiseau-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "rouleau-mollets": {
+   "images": [
+    "illustrations/photos/rouleau-mollets-0.jpg",
+    "illustrations/photos/rouleau-mollets-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "etirement-mollets": {
+   "images": [
+    "illustrations/photos/etirement-mollets-0.jpg"
+   ],
+   "anime": false,
+   "source": "photo"
+  },
+  "flechisseurs-hanche": {
+   "images": [
+    "illustrations/photos/flechisseurs-hanche-0.jpg"
+   ],
+   "anime": false,
+   "source": "photo"
+  },
+  "fessiers": {
+   "images": [
+    "illustrations/photos/fessiers-0.jpg"
+   ],
+   "anime": false,
+   "source": "photo"
+  },
+  "corde-a-sauter": {
+   "images": [
+    "illustrations/photos/corde-a-sauter-0.jpg",
+    "illustrations/photos/corde-a-sauter-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "cercles-hanches": {
+   "images": [
+    "illustrations/photos/cercles-hanches-0.jpg",
+    "illustrations/photos/cercles-hanches-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "ytw": {
+   "images": [
+    "illustrations/dessins/ytw.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "glisses-mur": {
+   "images": [
+    "illustrations/dessins/glisses-mur.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "releves-pointe": {
+   "images": [
+    "illustrations/dessins/releves-pointe.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "talons-pointes": {
+   "images": [
+    "illustrations/dessins/talons-pointes.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "serviette": {
+   "images": [
+    "illustrations/dessins/serviette.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "genou-mur": {
+   "images": [
+    "illustrations/dessins/genou-mur.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "90-90": {
+   "images": [
+    "illustrations/dessins/90-90.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "fente-rotation": {
+   "images": [
+    "illustrations/dessins/fente-rotation.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "balancier": {
+   "images": [
+    "illustrations/dessins/balancier.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "rotation-4pattes": {
+   "images": [
+    "illustrations/dessins/rotation-4pattes.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "passages-epaules": {
+   "images": [
+    "illustrations/dessins/passages-epaules.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "pronation": {
+   "images": [
+    "illustrations/dessins/pronation.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "rotation-cote": {
+   "images": [
+    "illustrations/dessins/rotation-cote.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "mollets-genou-flechi": {
+   "images": [
+    "illustrations/dessins/mollets-genou-flechi.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "rotation-90": {
+   "images": [
+    "illustrations/dessins/rotation-90.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "etoile": {
+   "images": [
+    "illustrations/dessins/etoile.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "4-coins": {
+   "images": [
+    "illustrations/dessins/4-coins.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "navettes": {
+   "images": [
+    "illustrations/dessins/navettes.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "sprints": {
+   "images": [
+    "illustrations/dessins/sprints.svg"
+   ],
+   "anime": true,
+   "source": "dessin"
+  },
+  "avant-bras": {
+   "images": [
+    "illustrations/dessins/avant-bras.svg"
+   ],
+   "anime": false,
+   "source": "dessin"
+  },
+  "pectoraux-porte": {
+   "images": [
+    "illustrations/dessins/pectoraux-porte.svg"
+   ],
+   "anime": false,
+   "source": "dessin"
+  },
+  "ischios-marche": {
+   "images": [
+    "illustrations/dessins/ischios-marche.svg"
+   ],
+   "anime": false,
+   "source": "dessin"
+  },
+  "quadriceps-debout": {
+   "images": [
+    "illustrations/dessins/quadriceps-debout.svg"
+   ],
+   "anime": false,
+   "source": "dessin"
+  }
+ },
+ "correspondances": [
+  {
+   "motif": "mollets jambe tendue puis genou fléchi",
+   "illustrations": [
+    "etirement-mollets"
+   ]
+  },
+  {
+   "motif": "montées sur pointes genou fléchi",
+   "illustrations": [
+    "mollets-genou-flechi"
+   ]
+  },
+  {
+   "motif": "montées sur pointes",
+   "illustrations": [
+    "mollets"
+   ]
+  },
+  {
+   "motif": "rouleau sur les mollets",
+   "illustrations": [
+    "rouleau-mollets"
+   ]
+  },
+  {
+   "motif": "mollets",
+   "illustrations": [
+    "mollets"
+   ]
+  },
+  {
+   "motif": "relevés de pointe",
+   "illustrations": [
+    "releves-pointe"
+   ]
+  },
+  {
+   "motif": "marche sur les talons",
+   "illustrations": [
+    "talons-pointes"
+   ]
+  },
+  {
+   "motif": "serviette",
+   "illustrations": [
+    "serviette"
+   ]
+  },
+  {
+   "motif": "rotation externe bras à 90",
+   "illustrations": [
+    "rotation-90"
+   ]
+  },
+  {
+   "motif": "rotation externe coude au corps (élastique, ou couché",
+   "illustrations": [
+    "rotation-externe-elastique",
+    "rotation-externe-couche"
+   ]
+  },
+  {
+   "motif": "rotation externe",
+   "illustrations": [
+    "rotation-externe-elastique"
+   ]
+  },
+  {
+   "motif": "rotations externes",
+   "illustrations": [
+    "rotation-externe-elastique"
+   ]
+  },
+  {
+   "motif": "oiseau",
+   "illustrations": [
+    "oiseau"
+   ]
+  },
+  {
+   "motif": "face pull",
+   "illustrations": [
+    "face-pull"
+   ]
+  },
+  {
+   "motif": "y-t-w",
+   "illustrations": [
+    "ytw"
+   ]
+  },
+  {
+   "motif": "glissés au mur",
+   "illustrations": [
+    "glisses-mur"
+   ]
+  },
+  {
+   "motif": "tractions ou tirage élastique",
+   "illustrations": [
+    "tractions"
+   ]
+  },
+  {
+   "motif": "tractions",
+   "illustrations": [
+    "tractions"
+   ]
+  },
+  {
+   "motif": "rowing élastique",
+   "illustrations": [
+    "rowing-assis"
+   ]
+  },
+  {
+   "motif": "tirage horizontal",
+   "illustrations": [
+    "rowing-assis"
+   ]
+  },
+  {
+   "motif": "tirage",
+   "illustrations": [
+    "rowing-assis"
+   ]
+  },
+  {
+   "motif": "rowing",
+   "illustrations": [
+    "rowing-un-bras"
+   ]
+  },
+  {
+   "motif": "extension du poignet",
+   "illustrations": [
+    "extension-poignet"
+   ]
+  },
+  {
+   "motif": "avant-bras excentrique",
+   "illustrations": [
+    "extension-poignet"
+   ]
+  },
+  {
+   "motif": "pronation",
+   "illustrations": [
+    "pronation"
+   ]
+  },
+  {
+   "motif": "extension triceps + curl",
+   "illustrations": [
+    "extension-triceps",
+    "curl"
+   ]
+  },
+  {
+   "motif": "curl marteau",
+   "illustrations": [
+    "curl-marteau"
+   ]
+  },
+  {
+   "motif": "élévations latérales",
+   "illustrations": [
+    "elevations-laterales"
+   ]
+  },
+  {
+   "motif": "pompes inclinées",
+   "illustrations": [
+    "pompes-inclinees"
+   ]
+  },
+  {
+   "motif": "pompes explosives",
+   "illustrations": [
+    "pompes-explosives"
+   ]
+  },
+  {
+   "motif": "pompes",
+   "illustrations": [
+    "pompes"
+   ]
+  },
+  {
+   "motif": "développé haltères incliné",
+   "illustrations": [
+    "developpe-incline"
+   ]
+  },
+  {
+   "motif": "gainage latéral",
+   "illustrations": [
+    "gainage-lateral"
+   ]
+  },
+  {
+   "motif": "gainage anti-rotation",
+   "illustrations": [
+    "pallof"
+   ]
+  },
+  {
+   "motif": "pallof",
+   "illustrations": [
+    "pallof"
+   ]
+  },
+  {
+   "motif": "planche",
+   "illustrations": [
+    "planche"
+   ]
+  },
+  {
+   "motif": "gainage",
+   "illustrations": [
+    "planche"
+   ]
+  },
+  {
+   "motif": "squat gobelet",
+   "illustrations": [
+    "squat-gobelet"
+   ]
+  },
+  {
+   "motif": "squat sauté",
+   "illustrations": [
+    "squat-saute"
+   ]
+  },
+  {
+   "motif": "squat",
+   "illustrations": [
+    "squat"
+   ]
+  },
+  {
+   "motif": "fente bulgare",
+   "illustrations": [
+    "fente-bulgare"
+   ]
+  },
+  {
+   "motif": "fente arrière",
+   "illustrations": [
+    "fente-arriere"
+   ]
+  },
+  {
+   "motif": "fente avant avec rotation",
+   "illustrations": [
+    "fente-rotation"
+   ]
+  },
+  {
+   "motif": "pont fessier",
+   "illustrations": [
+    "pont-fessier"
+   ]
+  },
+  {
+   "motif": "soulevé jambes tendues",
+   "illustrations": [
+    "souleve-jambes-tendues"
+   ]
+  },
+  {
+   "motif": "sans élan",
+   "illustrations": [
+    "saut-sans-elan"
+   ]
+  },
+  {
+   "motif": "médecine-ball",
+   "illustrations": [
+    "medecine-ball"
+   ]
+  },
+  {
+   "motif": "genou vers le mur",
+   "illustrations": [
+    "genou-mur"
+   ]
+  },
+  {
+   "motif": "90/90",
+   "illustrations": [
+    "90-90"
+   ]
+  },
+  {
+   "motif": "balancers de jambe",
+   "illustrations": [
+    "balancier"
+   ]
+  },
+  {
+   "motif": "rotation thoracique",
+   "illustrations": [
+    "rotation-4pattes"
+   ]
+  },
+  {
+   "motif": "passages d'épaules",
+   "illustrations": [
+    "passages-epaules"
+   ]
+  },
+  {
+   "motif": "rotations d'épaules à l'élastique",
+   "illustrations": [
+    "passages-epaules"
+   ]
+  },
+  {
+   "motif": "fléchisseurs de hanche",
+   "illustrations": [
+    "flechisseurs-hanche"
+   ]
+  },
+  {
+   "motif": "ischio",
+   "illustrations": [
+    "ischios-marche"
+   ]
+  },
+  {
+   "motif": "quadriceps",
+   "illustrations": [
+    "quadriceps-debout"
+   ]
+  },
+  {
+   "motif": "fessiers",
+   "illustrations": [
+    "fessiers"
+   ]
+  },
+  {
+   "motif": "rotation du haut du dos",
+   "illustrations": [
+    "rotation-cote"
+   ]
+  },
+  {
+   "motif": "avant-bras, paume",
+   "illustrations": [
+    "avant-bras"
+   ]
+  },
+  {
+   "motif": "pectoraux",
+   "illustrations": [
+    "pectoraux-porte"
+   ]
+  },
+  {
+   "motif": "corde à sauter",
+   "illustrations": [
+    "corde-a-sauter"
+   ]
+  },
+  {
+   "motif": "mobilité hanches et chevilles",
+   "illustrations": [
+    "cercles-hanches"
+   ]
+  },
+  {
+   "motif": "étoile",
+   "illustrations": [
+    "etoile"
+   ]
+  },
+  {
+   "motif": "araignée",
+   "illustrations": [
+    "etoile"
+   ]
+  },
+  {
+   "motif": "4 coins",
+   "illustrations": [
+    "4-coins"
+   ]
+  },
+  {
+   "motif": "navettes",
+   "illustrations": [
+    "navettes"
+   ]
+  },
+  {
+   "motif": "sprint",
+   "illustrations": [
+    "sprints"
+   ]
+  }
+ ]
+}
