@@ -3,7 +3,7 @@
 // Adresses (après le #) :
 //   #/jour/2027-01-12        → détail d'un jour (l'écran « Aujourd'hui »)
 //   #/calendrier/2027-01     → calendrier du mois
-//   #/suivi, #/reglages
+//   #/suivi, #/reperes (repères du coach), #/reglages
 
 import { chargerProgramme, premierJour, dernierJour, appliquerRecalages } from './programme.js';
 import { demanderPersistance, stockageDisponible, reglages } from './store.js';
@@ -12,6 +12,7 @@ import { afficherJour } from './ecrans/aujourdhui.js';
 import { afficherCalendrier } from './ecrans/calendrier.js';
 import { afficherSuivi } from './ecrans/suivi.js';
 import { afficherReglages } from './ecrans/reglages.js';
+import { afficherReperes } from './ecrans/reperes.js';
 import { chargerIllustrations, activerVisionneuse } from './illustrations.js';
 
 const racine = document.getElementById('ecran');
@@ -32,6 +33,9 @@ function router() {
       break;
     case 'suivi':
       afficherSuivi(racine);
+      break;
+    case 'reperes':
+      afficherReperes(racine);
       break;
     case 'reglages':
       afficherReglages(racine);

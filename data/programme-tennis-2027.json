@@ -290,6 +290,82 @@
     "Rotations d'épaules à l'élastique",
     "2 accélérations progressives"
    ]
+  },
+  "ischios_excentriques": {
+   "nom": "Ischio-jambiers en excentrique",
+   "jours": [
+    "mardi"
+   ],
+   "exercices_par_bloc": {
+    "1": [
+     {
+      "nom": "Pont fessier sur une jambe, descente lente en 3 s",
+      "series": 2,
+      "reps": "10 par jambe"
+     }
+    ],
+    "2": [
+     {
+      "nom": "Nordic hamstring assisté (élastique accroché en hauteur, ou mains qui amortissent au sol)",
+      "series": 3,
+      "reps": "5"
+     }
+    ],
+    "3": [
+     {
+      "nom": "Nordic hamstring, descente la plus lente possible",
+      "series": 3,
+      "reps": "5"
+     }
+    ],
+    "4": [
+     {
+      "nom": "Nordic hamstring",
+      "series": 2,
+      "reps": "4"
+     }
+    ]
+   },
+   "progression": {
+    "1": "Pont fessier sur une jambe, descente lente en 3 s — 2 × 10 par jambe",
+    "2": "Nordic hamstring assisté (élastique accroché en hauteur, ou mains qui amortissent au sol) — 3 × 5",
+    "3": "Nordic hamstring, descente la plus lente possible — 3 × 5",
+    "4": "Nordic hamstring — 2 × 4"
+   },
+   "regles": [
+    "Freiner la descente le plus longtemps possible. Arrêter si douleur derrière la cuisse.",
+    "Semaines allégées : 2 séries au lieu de 3. Mardi 30 mars 2027 (affûtage) : 2 × 3 seulement."
+   ]
+  },
+  "rotation_tronc": {
+   "nom": "Rotation du tronc (bûcheron)",
+   "jours": [
+    "dimanche"
+   ],
+   "exercices_par_bloc": {
+    "1": [
+     {
+      "nom": "Rotation à l'élastique du bas vers le haut (« bûcheron »), bras tendus, la rotation vient des hanches",
+      "series": 3,
+      "reps": "10 par côté"
+     }
+    ],
+    "2": [
+     {
+      "nom": "Bûcheron avec élastique fort ou poulie",
+      "series": 3,
+      "reps": "8 par côté"
+     }
+    ]
+   },
+   "progression": {
+    "1": "Rotation à l'élastique du bas vers le haut (« bûcheron »), bras tendus, la rotation vient des hanches — 3 × 10 par côté",
+    "2": "Bûcheron avec élastique fort ou poulie — 3 × 8 par côté"
+   },
+   "regles": [
+    "Semaines allégées : 2 séries.",
+    "Blocs 3 et 4 : la rotation est travaillée avec le médecine-ball de la séance B1."
+   ]
   }
  },
  "tests": [
@@ -376,7 +452,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force)",
    "seances": [
-    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude"
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, rotation bûcheron 3×10/côté, planche 3×40 s + protocole épaule/coude"
    ]
   },
   {
@@ -402,7 +478,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A – squat gobelet, fente arrière, pont fessier, mollets + protocole tibia",
+    "Séance A – squat gobelet, fente arrière, pont fessier, mollets, ischios excentriques (pont fessier une jambe) 2×10/jambe + protocole tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -469,7 +545,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force)",
    "seances": [
-    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude"
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, rotation bûcheron 3×10/côté, planche 3×40 s + protocole épaule/coude"
    ]
   },
   {
@@ -495,7 +571,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A – squat gobelet, fente arrière, pont fessier, mollets + protocole tibia",
+    "Séance A – squat gobelet, fente arrière, pont fessier, mollets, ischios excentriques (pont fessier une jambe) 2×10/jambe + protocole tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -562,7 +638,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force)",
    "seances": [
-    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude"
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, rotation bûcheron 3×10/côté, planche 3×40 s + protocole épaule/coude"
    ]
   },
   {
@@ -588,7 +664,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière (allégé)",
    "seances": [
-    "Séance A – squat gobelet, fente arrière, pont fessier, mollets + protocole tibia – volume réduit (2 séries)",
+    "Séance A – squat gobelet, fente arrière, pont fessier, mollets, ischios excentriques (pont fessier une jambe) 2×10/jambe + protocole tibia – volume réduit (2 séries)",
     "routine épaule arrière 15 min (2 séries)"
    ]
   },
@@ -655,7 +731,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force) (allégé)",
    "seances": [
-    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, planche 3×40 s + protocole épaule/coude – volume réduit (2 séries)"
+    "Séance B1 force – pompes 3×12–15, rowing élastique 3×15, face pull 3×15, Y-T-W 2×10, rotation bûcheron 2×10/côté, planche 3×40 s + protocole épaule/coude – volume réduit (2 séries)"
    ]
   },
   {
@@ -681,7 +757,7 @@
    "type": "renfo",
    "titre": "Tests + Jambes + épaule arrière",
    "seances": [
-    "Tests de fin de bloc + Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia",
+    "Tests de fin de bloc + Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés, ischios excentriques (nordic assisté) 3×5 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -748,7 +824,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force)",
    "seances": [
-    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude"
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, rotation bûcheron 3×8/côté, Pallof press 3×10 + épaule/coude"
    ]
   },
   {
@@ -774,7 +850,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia",
+    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés, ischios excentriques (nordic assisté) 3×5 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -841,7 +917,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force)",
    "seances": [
-    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude"
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, rotation bûcheron 3×8/côté, Pallof press 3×10 + épaule/coude"
    ]
   },
   {
@@ -867,7 +943,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia",
+    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés, ischios excentriques (nordic assisté) 3×5 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -934,7 +1010,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force)",
    "seances": [
-    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude"
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, rotation bûcheron 3×8/côté, Pallof press 3×10 + épaule/coude"
    ]
   },
   {
@@ -960,7 +1036,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière (allégé)",
    "seances": [
-    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés + tibia – volume réduit (2 séries)",
+    "Séance A (salle) – squat/presse 4×6–8, soulevé jambes tendues, fente bulgare, mollets lestés, ischios excentriques (nordic assisté) 2×5 + tibia – volume réduit (2 séries)",
     "routine épaule arrière 15 min (2 séries)"
    ]
   },
@@ -1027,7 +1103,7 @@
    "type": "renfo",
    "titre": "Haut du corps 1 (force) (allégé)",
    "seances": [
-    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, Pallof press 3×10 + épaule/coude – volume réduit (2 séries)"
+    "Séance B1 force – pompes lestées ou développé couché prise neutre 4×6–8, rowing haltère 4×6–8, tractions ou tirage élastique 4×max, rotation bûcheron 2×8/côté, Pallof press 3×10 + épaule/coude – volume réduit (2 séries)"
    ]
   },
   {
@@ -1053,7 +1129,7 @@
    "type": "renfo",
    "titre": "Tests + Jambes + épaule arrière",
    "seances": [
-    "Tests de fin de bloc + Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia",
+    "Tests de fin de bloc + Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets, ischios excentriques (nordic) 3×5 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -1146,7 +1222,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia",
+    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets, ischios excentriques (nordic) 3×5 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -1239,7 +1315,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia",
+    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets, ischios excentriques (nordic) 3×5 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -1332,7 +1408,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière (allégé)",
    "seances": [
-    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets + tibia – volume réduit (2 séries)",
+    "Séance A – squat sauté, saut sans élan, fente bulgare lourde, mollets, ischios excentriques (nordic) 2×5 + tibia – volume réduit (2 séries)",
     "routine épaule arrière 15 min (2 séries)"
    ]
   },
@@ -1425,7 +1501,7 @@
    "type": "renfo",
    "titre": "Tests + Jambes + épaule arrière",
    "seances": [
-    "Tests de fin de bloc + Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia",
+    "Tests de fin de bloc + Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries), ischios excentriques (nordic) 2×4 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -1518,7 +1594,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia",
+    "Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries), ischios excentriques (nordic) 2×4 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -1611,7 +1687,7 @@
    "type": "renfo",
    "titre": "Jambes + épaule arrière",
    "seances": [
-    "Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia",
+    "Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries), ischios excentriques (nordic) 2×4 + tibia",
     "routine épaule arrière 15 min"
    ]
   },
@@ -1704,7 +1780,7 @@
    "type": "renfo",
    "titre": "Tests + Jambes + épaule arrière (affûtage)",
    "seances": [
-    "Tests de fin de bloc + Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries) + tibia – volume divisé par 2",
+    "Tests de fin de bloc + Séance A – force d'entretien (squat, soulevé jambes tendues 3 séries), ischios excentriques (nordic) 2×3 + tibia – volume divisé par 2",
     "routine épaule arrière 15 min (2 séries)"
    ]
   },
@@ -1774,5 +1850,129 @@
     "1re journée des championnats par équipes (date à confirmer)"
    ]
   }
- ]
+ ],
+ "reperes_coach": {
+  "objectifs": [
+   "Rester en bonne santé (épaule, coude, tibia)",
+   "Être explosif (premiers pas, changements de direction, frappe)",
+   "Tenir la distance (matchs de 2 h)"
+  ],
+  "muscles_prioritaires": [
+   {
+    "muscles": "Arrière de l'épaule",
+    "detail": "coiffe des rotateurs, trapèzes moyen et inférieur, rhomboïdes",
+    "role": "Freiner le bras après la frappe, stabiliser l'épaule (demande du chirurgien)"
+   },
+   {
+    "muscles": "Tronc en rotation",
+    "detail": "obliques, gainage anti-rotation",
+    "role": "Transmet la force des jambes à la raquette"
+   },
+   {
+    "muscles": "Fessiers et hanches",
+    "detail": "",
+    "role": "Appuis, poussée, freinages, changements de direction"
+   },
+   {
+    "muscles": "Cuisses",
+    "detail": "quadriceps, ischio-jambiers",
+    "role": "Appuis bas, freinages ; ischios = prévention des déchirures"
+   },
+   {
+    "muscles": "Mollets et tibia",
+    "detail": "",
+    "role": "Premiers pas, sauts, périostite"
+   },
+   {
+    "muscles": "Avant-bras et poignet",
+    "detail": "",
+    "role": "Protection du coude"
+   },
+   {
+    "muscles": "Grand dorsal et pectoraux",
+    "detail": "",
+    "role": "Puissance au service et en coup droit"
+   }
+  ],
+  "volume_par_semaine": {
+   "colonnes": [
+    "Groupe",
+    "Séries/semaine",
+    "Répétitions"
+   ],
+   "lignes": [
+    [
+     "Arrière de l'épaule",
+     "15–20",
+     "12–15, charges légères"
+    ],
+    [
+     "Dos (tirages)",
+     "10–12",
+     "6–12"
+    ],
+    [
+     "Pectoraux/épaules (poussées)",
+     "5–8 (deux fois moins que les tirages)",
+     "6–12"
+    ],
+    [
+     "Tronc",
+     "8–12",
+     "8–12 ou 30–40 s"
+    ],
+    [
+     "Fessiers, cuisses",
+     "10–15",
+     "6–10"
+    ],
+    [
+     "Mollets et tibia",
+     "10–12",
+     "15–20"
+    ],
+    [
+     "Avant-bras",
+     "4–6",
+     "15"
+    ]
+   ],
+   "regle": "Finir chaque série en ayant encore 2 répétitions possibles, jamais à l'échec."
+  },
+  "intensite_par_bloc": [
+   {
+    "bloc": "Bloc 1 Fondations",
+    "intensite": "modérée",
+    "repetitions": "12–15 répétitions",
+    "but": "apprendre les gestes, préparer les tendons"
+   },
+   {
+    "bloc": "Bloc 2 Force",
+    "intensite": "lourde",
+    "repetitions": "6–8 répétitions",
+    "but": "construire la force"
+   },
+   {
+    "bloc": "Bloc 3 Puissance",
+    "intensite": "explosive",
+    "repetitions": "3–6 répétitions rapides",
+    "but": "transformer la force en vitesse"
+   },
+   {
+    "bloc": "Bloc 4 Spécifique",
+    "intensite": "maintien",
+    "repetitions": "volume −30 à −50 %",
+    "but": "arriver frais au match"
+   }
+  ],
+  "cardio": "2 h 30 à 3 h par semaine tennis compris ; 80 % en endurance douce (on peut parler), 20 % en efforts courts et intenses (5 à 10 s, comme un échange).",
+  "charge_totale": "6 à 8 h par semaine tennis compris, 1 jour de repos complet.",
+  "recuperation": [
+   "Sommeil 7 h 30 minimum",
+   "Protéines à chaque repas",
+   "1 semaine allégée sur 4",
+   "Pas plus de +10 % de charge par semaine",
+   "Fatigue ≥ 7/10 deux jours de suite = lever le pied"
+  ]
+ }
 }

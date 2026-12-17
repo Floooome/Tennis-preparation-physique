@@ -146,6 +146,8 @@ export function detecterRoutine(texte) {
   if (t.includes('épaule/coude')) return 'epaule_coude';
   if (/^(protocole )?tibia\b/.test(t)) return 'tibia';
   if (t.startsWith('mobilité')) return 'mobilite_vendredi';
+  if (t.startsWith('ischios excentriques')) return 'ischios_excentriques';
+  if (t.includes('bûcheron')) return 'rotation_tronc';
   if (/^tests\b/.test(t)) return 'tests'; // repéré pour être retiré des séances
   return null;
 }
@@ -158,7 +160,8 @@ export function routine(cle, bloc) {
   return {
     nom: r.nom,
     duree: r.duree_min,
-    exercices: r.exercices || (r.etapes || []).map((e) => ({ nom: e })),
+    // exercices_par_bloc : l'exercice change selon le bloc (ex. ischios excentriques)
+    exercices: r.exercices || r.exercices_par_bloc?.[String(bloc)] || (r.etapes || []).map((e) => ({ nom: e })),
     progression: r.progression ? r.progression[String(bloc)] : null,
     regles,
   };

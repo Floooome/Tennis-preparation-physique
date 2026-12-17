@@ -439,9 +439,57 @@
    ],
    "anime": false,
    "source": "dessin"
+  },
+  "pont-une-jambe": {
+   "images": [
+    "illustrations/photos/pont-une-jambe-0.jpg",
+    "illustrations/photos/pont-une-jambe-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "nordic": {
+   "images": [
+    "illustrations/photos/nordic-0.jpg",
+    "illustrations/photos/nordic-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "bucheron": {
+   "images": [
+    "illustrations/photos/bucheron-1.jpg",
+    "illustrations/photos/bucheron-0.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
   }
  },
  "correspondances": [
+  {
+   "motif": "pont fessier sur une jambe",
+   "illustrations": [
+    "pont-une-jambe"
+   ]
+  },
+  {
+   "motif": "pont fessier une jambe",
+   "illustrations": [
+    "pont-une-jambe"
+   ]
+  },
+  {
+   "motif": "nordic",
+   "illustrations": [
+    "nordic"
+   ]
+  },
+  {
+   "motif": "bûcheron",
+   "illustrations": [
+    "bucheron"
+   ]
+  },
   {
    "motif": "mollets jambe tendue puis genou fléchi",
    "illustrations": [

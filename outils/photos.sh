@@ -59,6 +59,9 @@ flechisseurs-hanche Kneeling_Hip_Flexor
 fessiers Ankle_On_The_Knee
 corde-a-sauter Rope_Jumping
 cercles-hanches Standing_Hip_Circles
+pont-une-jambe Single_Leg_Glute_Bridge
+nordic Natural_Glute_Ham_Raise
+bucheron Standing_Cable_Wood_Chop
 LISTE
 
 echo "Photos prêtes dans illustrations/photos/"

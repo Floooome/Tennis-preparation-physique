@@ -14,7 +14,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/programme.js` | Lecture du programme et découpage des séances en exercices |
 | `js/store.js` | Enregistrement du suivi sur le téléphone |
 | `js/bilan.js` | Calculs partagés (séance faite ou non, compteurs) |
-| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, suivi, reglages |
+| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, suivi, reperes (repères du coach, lus dans la clé `reperes_coach` du programme), reglages |
 | `js/duree.js` | Durée affichée sous le nom de chaque séance (estimée quand le programme ne l'écrit pas) |
 | `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
 | `data/illustrations.json` | Quel texte d'exercice → quelle image (liste « correspondances », dans l'ordre) |

@@ -173,6 +173,12 @@ function ligneExercice(iso, jour, item, cle, suivi) {
       </li>`;
   }
 
+  // Routine d'un seul exercice : la dose écrite dans la séance du jour (« 2×5 » en semaine allégée) prime.
+  const dose = r.exercices.length === 1 && item.texte.match(/(\d+)\s*×\s*(\d+)(?:\/(\S+))?/);
+  if (dose) {
+    const par = dose[3] ? ` par ${dose[3]}` : '';
+    r.exercices = [{ ...r.exercices[0], series: Number(dose[1]), reps: dose[2] + par }];
+  }
   const n = r.exercices.length;
   const faits = r.exercices.filter((_, k) => exos[`${cle}r${k}`]).length;
   const tout = faits === n;
