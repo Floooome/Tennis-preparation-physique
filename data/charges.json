@@ -1,0 +1,241 @@
+{
+ "_aide": "Aide au choix des charges (écran Aujourd'hui, bouton « Quel poids ? »). Ce sont des conseils généraux ajoutés à l'application : ils ne viennent pas du programme. « correspondances » : un morceau du texte de l'exercice → un identifiant ; les plus précis en premier ; sans « id » = exercice sans charge.",
+ "regle": "Le bon poids n'est pas un chiffre fixe : c'est celui avec lequel, à la fin de chaque série, tu pourrais encore faire quelques répétitions propres (la « réserve »).",
+ "blocs": {
+  "1": {
+   "reserve": "3 répétitions en réserve",
+   "texte": "Fondations : on apprend les mouvements. Finis chaque série en pouvant encore en faire 3, avec un mouvement lent et contrôlé. Quand le programme ne donne pas de nombre de répétitions, vise 10 à 12 par série."
+  },
+  "2": {
+   "reserve": "2 répétitions en réserve",
+   "texte": "Force : séries de 6 à 8. Prends un poids avec lequel tu pourrais en faire 2 de plus, pas davantage. C'est lourd, mais la technique reste parfaite. Quand le programme ne donne pas de nombre de répétitions, vise 8 à 10 par série."
+  },
+  "3": {
+   "reserve": "2 répétitions en réserve",
+   "texte": "Puissance : chaque répétition le plus vite possible. Exercices « lourds » (rowing lourd, fente bulgare lourde) : séries courtes, 2 répétitions en réserve. Les sauts se font sans poids."
+  },
+  "4": {
+   "reserve": "2 à 3 répétitions en réserve",
+   "texte": "Entretien avant le match : garde tes poids habituels et n'augmente plus. Le but est d'arriver frais."
+  }
+ },
+ "semaine_allegee": "Semaine allégée : même poids que la semaine d'avant, seulement moins de séries.",
+ "premiere_fois": [
+  "Une série d'échauffement très légère.",
+  "Une série d'essai avec un poids qui te paraît facile.",
+  "S'il t'en restait beaucoup plus que la réserve prévue, augmente un peu et refais un essai (2 ou 3 essais au maximum, sinon tu te fatigues pour rien).",
+  "Note le poids retenu : l'application te le rappellera la fois suivante."
+ ],
+ "progression": "Si toutes les séries sont faites avec plus de réserve que prévu, augmente la séance suivante du plus petit écart possible : +1 à 2 kg par main pour le haut du corps, +2 à 5 kg pour les jambes. Si une série est ratée ou que la technique se dégrade, garde le même poids.",
+ "douleur": "Épaule, coude ou tibia au-dessus de 2/10 pendant ou après : baisse le poids, et parles-en au kiné si ça continue.",
+ "correspondances": [
+  {
+   "motif": "squat sauté",
+   "id": null
+  },
+  {
+   "motif": "saut sans élan",
+   "id": null
+  },
+  {
+   "motif": "rowing élastique",
+   "id": null
+  },
+  {
+   "motif": "tractions ou tirage élastique",
+   "id": null
+  },
+  {
+   "motif": "pompes inclinées",
+   "id": null
+  },
+  {
+   "motif": "pompes explosives",
+   "id": null
+  },
+  {
+   "motif": "squat gobelet",
+   "id": "squat-gobelet",
+   "nom": "Squat gobelet",
+   "unite": "kg",
+   "materiel": "1 haltère ou kettlebell tenu contre la poitrine.",
+   "conseil": "Descends en gardant le dos droit et les talons au sol."
+  },
+  {
+   "motif": "squat/presse",
+   "id": "squat",
+   "nom": "Squat / presse",
+   "unite": "kg",
+   "materiel": "Barre sur le dos ou presse à cuisses. À la presse, note le poids de la machine.",
+   "conseil": "Si tu changes de machine d'une séance à l'autre, refais un essai : les poids ne se comparent pas."
+  },
+  {
+   "motif": "squat",
+   "id": "squat",
+   "nom": "Squat / presse",
+   "unite": "kg",
+   "materiel": "Barre sur le dos ou presse à cuisses.",
+   "conseil": "Garde le poids de la fin du bloc Force."
+  },
+  {
+   "motif": "soulevé jambes tendues",
+   "id": "souleve",
+   "nom": "Soulevé jambes tendues",
+   "unite": "kg par main",
+   "materiel": "2 haltères (ou une barre : note alors le poids total).",
+   "conseil": "Dos bien droit, genoux légèrement fléchis. Arrête la descente dès que le dos s'arrondit : c'est le dos qui limite, pas les bras."
+  },
+  {
+   "motif": "fente bulgare",
+   "id": "fente-bulgare",
+   "nom": "Fente bulgare",
+   "unite": "kg par main",
+   "materiel": "Pied arrière sur un banc, 1 haltère dans chaque main.",
+   "conseil": "Commence sans poids la première fois : l'équilibre est le plus difficile."
+  },
+  {
+   "motif": "fente arrière",
+   "id": "fente-arriere",
+   "nom": "Fente arrière",
+   "unite": "kg par main",
+   "materiel": "1 haltère dans chaque main, ou sans poids au début.",
+   "conseil": ""
+  },
+  {
+   "motif": "pont fessier",
+   "id": "pont-fessier",
+   "nom": "Pont fessier",
+   "unite": "kg",
+   "materiel": "Disque ou haltère posé sur le bassin (sur une serviette).",
+   "conseil": "Au début sans poids ; ajoute une charge quand toutes les séries deviennent faciles."
+  },
+  {
+   "motif": "mollets lestés",
+   "id": "mollets",
+   "nom": "Mollets",
+   "unite": "kg",
+   "materiel": "Sur une marche, 1 haltère dans la main du côté qui travaille.",
+   "conseil": "D'abord au poids du corps. Ajoute un haltère seulement si toutes les séries sont faciles ET que le tibia ne fait pas mal. Monte par petits pas (+2 kg)."
+  },
+  {
+   "motif": "mollets",
+   "id": "mollets",
+   "nom": "Mollets",
+   "unite": "kg",
+   "materiel": "Sur une marche, 1 haltère dans la main du côté qui travaille.",
+   "conseil": "D'abord au poids du corps. Ajoute un haltère seulement si toutes les séries sont faciles ET que le tibia ne fait pas mal. Monte par petits pas (+2 kg)."
+  },
+  {
+   "motif": "rowing un bras",
+   "id": "rowing",
+   "nom": "Rowing",
+   "unite": "kg",
+   "materiel": "1 haltère, l'autre main et le genou en appui sur un banc.",
+   "conseil": "Tire le coude vers la hanche et serre l'omoplate en haut."
+  },
+  {
+   "motif": "rowing haltère",
+   "id": "rowing",
+   "nom": "Rowing",
+   "unite": "kg",
+   "materiel": "1 haltère, l'autre main et le genou en appui sur un banc.",
+   "conseil": "Tire le coude vers la hanche et serre l'omoplate en haut."
+  },
+  {
+   "motif": "rowing lourd",
+   "id": "rowing",
+   "nom": "Rowing",
+   "unite": "kg",
+   "materiel": "1 haltère, l'autre main et le genou en appui sur un banc.",
+   "conseil": "Tire le coude vers la hanche et serre l'omoplate en haut."
+  },
+  {
+   "motif": "rowing",
+   "id": "rowing",
+   "nom": "Rowing",
+   "unite": "kg",
+   "materiel": "1 haltère, l'autre main et le genou en appui sur un banc.",
+   "conseil": "Tire le coude vers la hanche et serre l'omoplate en haut."
+  },
+  {
+   "motif": "élévations latérales",
+   "id": "elevations",
+   "nom": "Élévations latérales",
+   "unite": "kg par main",
+   "materiel": "2 haltères légers.",
+   "conseil": "Exercice « léger » dans le programme : les bras ne montent pas plus haut que les épaules. Épaule fragile : douleur 0–2/10 maximum."
+  },
+  {
+   "motif": "curl marteau",
+   "id": "curl",
+   "nom": "Curl",
+   "unite": "kg par main",
+   "materiel": "2 haltères, pouces vers le haut pour le curl marteau.",
+   "conseil": ""
+  },
+  {
+   "motif": "extension triceps",
+   "id": "triceps",
+   "nom": "Extension triceps",
+   "unite": "kg",
+   "materiel": "1 haltère (ou poulie).",
+   "conseil": "Coude fragile : mouvement lent, douleur 0–2/10 maximum."
+  },
+  {
+   "motif": "curl",
+   "id": "curl",
+   "nom": "Curl",
+   "unite": "kg par main",
+   "materiel": "2 haltères.",
+   "conseil": ""
+  },
+  {
+   "motif": "développé haltères incliné",
+   "id": "developpe-incline",
+   "nom": "Développé haltères incliné",
+   "unite": "kg par main",
+   "materiel": "2 haltères, banc incliné à environ 30°.",
+   "conseil": "Pas de charge lourde au-dessus de la tête (règle du programme) : le banc reste peu incliné."
+  },
+  {
+   "motif": "pompes lestées ou développé couché",
+   "id": "developpe-couche",
+   "nom": "Pompes lestées ou développé couché",
+   "unite": "kg",
+   "materiel": "Pompes : sac à dos ou gilet lesté (note le poids ajouté). Développé : 2 haltères, paumes face à face (prise neutre), note le poids par main.",
+   "conseil": "Choisis une des deux options et garde-la tout le bloc, pour pouvoir comparer."
+  },
+  {
+   "motif": "tirage horizontal",
+   "id": "tirage",
+   "nom": "Tirage horizontal",
+   "unite": "kg",
+   "materiel": "Poulie ou machine assise (ou élastique : note alors la couleur dans la note du jour).",
+   "conseil": ""
+  },
+  {
+   "motif": "tirage",
+   "id": "tirage",
+   "nom": "Tirage horizontal",
+   "unite": "kg",
+   "materiel": "Poulie ou machine assise (ou élastique : note alors la couleur dans la note du jour).",
+   "conseil": ""
+  },
+  {
+   "motif": "médecine-ball",
+   "id": "medecine-ball",
+   "nom": "Médecine-ball",
+   "unite": "kg",
+   "materiel": "Ballon lesté lancé contre un mur.",
+   "conseil": "Un ballon léger (2 à 4 kg) suffit : ici c'est la vitesse qui compte, pas le poids."
+  },
+  {
+   "motif": "avant-bras excentrique",
+   "id": "avant-bras",
+   "nom": "Avant-bras excentrique",
+   "unite": "kg",
+   "materiel": "1 haltère léger.",
+   "conseil": "Le protocole épaule/coude du programme indique 1–2 kg, descente en 4 s."
+  }
+ ]
+}

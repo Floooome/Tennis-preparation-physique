@@ -19,6 +19,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
 | `data/illustrations.json` | Quel texte d'exercice → quelle image (liste « correspondances », dans l'ordre) |
 | `illustrations/photos/`, `illustrations/dessins/` | Les images (photos et dessins animés SVG) |
+| `js/charges.js`, `data/charges.json` | Aide « Quel poids ? » et poids notés sous chaque exercice avec charge |
 | `outils/` | Scripts pour refaire les images (pas utilisés par l'application) |
 | `sw.js` | Fonctionnement hors connexion |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
@@ -47,6 +48,14 @@ Pour changer l'image d'un exercice : dans `data/illustrations.json`, ajoutez ou 
 `correspondances` (un morceau du texte de l'exercice → un identifiant du `catalogue`). La première
 correspondance trouvée l'emporte, donc les plus précises sont en haut.
 Refaire les images : `node outils/dessins.mjs` (dessins) et `bash outils/photos.sh` (photos, demande ImageMagick).
+
+## Quel poids prendre ?
+
+Le programme ne donne pas de poids : le bon poids dépend de chacun. Sous chaque exercice avec charge,
+un champ « Poids » permet de noter le poids utilisé ; la fois suivante, l'application rappelle
+« Dernière fois : … ». Le bouton **Quel poids ?** explique comment le choisir pour le bloc en cours
+(nombre de répétitions « en réserve »), quand l'augmenter, et la marche à suivre la première fois.
+Ces conseils sont dans `data/charges.json` (modifiables sans toucher au code).
 
 ## Changer la date du match
 

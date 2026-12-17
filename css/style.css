@@ -671,3 +671,50 @@ textarea {
 #visionneuse::backdrop { background: rgba(10, 20, 35, .7); }
 .visionneuse-contenu { padding: 14px 14px 16px; }
 .visionneuse-titre { margin: 0 0 4px; font-weight: 800; font-size: 1.05rem; }
+
+/* ---------- Poids utilisés (« Quel poids ? ») ---------- */
+
+.charge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 12px;
+  margin: -4px 0 8px 42px; /* aligné sous le texte de l'exercice */
+  font-size: .9rem;
+}
+.charge label { display: flex; align-items: center; gap: 6px; }
+.charge-nom { flex-basis: 100%; color: var(--doux); font-weight: 700; margin-top: 4px; }
+.charge-titre { color: var(--doux); }
+.fenetre-contenu:focus { outline: none; }
+.charge input {
+  width: 4.2em;
+  min-height: 40px;
+  padding: 6px 8px;
+  border: 2px solid var(--bord);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  text-align: center;
+}
+.charge input:focus { border-color: var(--accent); outline: none; }
+.charge input.invalide { border-color: #c62828; background: #fff1f1; }
+.charge-unite { color: var(--doux); white-space: nowrap; }
+.charge-aide { padding: 0; min-height: 40px; white-space: nowrap; }
+.charge-passe { flex-basis: 100%; color: var(--doux); }
+
+.fenetre {
+  width: min(560px, 94vw);
+  max-height: 88vh;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--texte);
+}
+.fenetre::backdrop { background: rgba(10, 20, 35, .7); }
+.fenetre-contenu { padding: 16px; line-height: 1.45; }
+.fenetre-contenu p { margin: 0 0 10px; }
+.fenetre-contenu ol { margin: 0 0 10px; padding-left: 1.4em; }
+.fenetre-titre { font-weight: 800; font-size: 1.1rem; }
+.encart { background: #eef5ff; border-radius: 10px; padding: 8px 10px; }
+.attention { color: #7a2e00; }
