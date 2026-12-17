@@ -64,3 +64,59 @@ export async function demanderPersistance() {
   } catch (e) { /* sans importance */ }
   return false;
 }
+
+// ---------- Tests physiques ----------
+// tests = { "Sprint 10 m": { "0": 1.92, "1": 1.88 }, "Mollets sur une jambe": { "0": { g: 22, d: 25 } } }
+// la clé "0".."4" est le numéro de la séance de tests (1re date, 2e date…).
+
+export function resultatsTests() {
+  return etat.tests;
+}
+
+export function majTest(nom, index, valeur) {
+  etat.tests[nom] ||= {};
+  if (valeur === null || valeur === undefined) delete etat.tests[nom][index];
+  else etat.tests[nom][index] = valeur;
+  sauver();
+}
+
+// ---------- Réglages ----------
+
+export function reglages() {
+  return etat.reglages;
+}
+
+export function majReglages(modifier) {
+  modifier(etat.reglages);
+  sauver();
+}
+
+// ---------- Sauvegarde ----------
+
+export function exporterTexte() {
+  return JSON.stringify({ application: 'prepa-tennis-2027', exporteLe: new Date().toISOString(), suivi: etat }, null, 1);
+}
+
+// Vérifie un fichier de sauvegarde. Renvoie { ok, suivi, message }.
+export function lireSauvegarde(texte) {
+  let obj;
+  try {
+    obj = JSON.parse(texte);
+  } catch (e) {
+    return { ok: false, message: 'Ce fichier n\'est pas un fichier JSON valide.' };
+  }
+  const s = obj && obj.suivi;
+  if (!s || typeof s !== 'object' || typeof s.jours !== 'object' || s.jours === null) {
+    return { ok: false, message: 'Ce fichier ne ressemble pas à une sauvegarde de cette application.' };
+  }
+  return { ok: true, suivi: { ...VIDE(), ...s }, exporteLe: obj.exporteLe };
+}
+
+export function remplacerTout(suivi) {
+  etat = { ...VIDE(), ...suivi };
+  sauver();
+}
+
+export function aDesDonnees() {
+  return Object.keys(etat.jours).length > 0 || Object.keys(etat.tests).length > 0;
+}

@@ -39,3 +39,19 @@ export function formatMois(annee, mois) {
 export function entre(iso, debut, fin) {
   return iso >= debut && iso <= fin; // comparaison de textes AAAA-MM-JJ : fonctionne
 }
+
+// Nombre de jours de a à b (positif si b est après a).
+export function ecartJours(a, b) {
+  return Math.round((parseISO(b) - parseISO(a)) / 86400000);
+}
+
+// Lundi de la semaine contenant iso.
+export function lundiDe(iso) {
+  const d = parseISO(iso);
+  return ajouterJours(iso, -((d.getDay() + 6) % 7));
+}
+
+const fmtCourt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short' });
+export function formatCourt(iso) {
+  return fmtCourt.format(parseISO(iso));
+}

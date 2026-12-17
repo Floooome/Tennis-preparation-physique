@@ -4,8 +4,9 @@ import {
   jourDuProgramme, premierJour, dernierJour, vacances, estJourDeTest,
   couleurType, LIBELLES_TYPES, decouperSeance, routine,
 } from '../programme.js';
-import { suiviJour, majJour } from '../store.js';
-import { ajouterJours, aujourdhuiISO, formatLong } from '../dates.js';
+import { suiviJour, majJour, reglages, aDesDonnees } from '../store.js';
+import { ajouterJours, aujourdhuiISO, formatLong, ecartJours } from '../dates.js';
+import { alertes, blocAlertes } from '../bilan.js';
 import { esc, suivreDepliables, surGlisser } from '../ui.js';
 
 const TYPES_AVEC_ECHAUFFEMENT = ['renfo', 'cardio'];
@@ -54,10 +55,13 @@ export function afficherJour(conteneur, iso) {
         ${jour.semaine_allegee ? '<span class="badge allegee">Semaine allégée</span>' : ''}
         ${vac ? `<span class="badge vacances">Vacances de ${esc(vac.nom)}</span>` : ''}
         ${estJourDeTest(iso) ? '<span class="badge test">Jour de tests</span>' : ''}
+        ${jour.repete ? '<span class="badge repetee">Semaine répétée (recalage)</span>' : ''}
       </div>
       ${iso !== aujourdhui && jourDuProgramme(aujourdhui) ? '<button class="lien" data-aller="' + aujourdhui + '">↩ Revenir à aujourd\'hui</button>' : ''}
     </header>
 
+    ${iso === aujourdhui ? blocAlertes(alertes(aujourdhui)) + rappelSauvegarde(aujourdhui) : ''}
+    ${estJourDeTest(iso) ? '<p class="carte info">📏 Jour de tests : notez vos résultats dans l\'écran <a href="#/suivi">Suivi</a>.</p>' : ''}
     ${TYPES_AVEC_ECHAUFFEMENT.includes(jour.type) ? blocEchauffement(iso) : ''}
 
     ${seances.map((s, si) => carteSeance(iso, jour, s, si, suivi)).join('')}
@@ -72,6 +76,15 @@ export function afficherJour(conteneur, iso) {
   });
   surGlisser(racine, () => suivant && aller(suivant), () => precedent && aller(precedent));
   brancherEvenements(conteneur, racine, iso, jour, seances);
+}
+
+// Rappel d'export si la dernière sauvegarde date de plus de 7 jours.
+function rappelSauvegarde(aujourdhui) {
+  if (!aDesDonnees()) return '';
+  const d = reglages().derniereSauvegarde;
+  if (d && ecartJours(d.slice(0, 10), aujourdhui) < 7) return '';
+  return `<p class="carte info">💾 Pensez à sauvegarder votre suivi (dernier export : ${d ? formatLong(d.slice(0, 10)) : 'jamais'}).
+    <a href="#/reglages">Exporter</a></p>`;
 }
 
 function capitaliser(t) {

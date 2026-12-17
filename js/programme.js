@@ -1,29 +1,112 @@
 // Lecture du programme (data/programme-tennis-2027.json) et petites aides autour.
 // Le contenu des séances n'est jamais réécrit ici : on le lit et on le découpe pour l'affichage.
 
+import { ajouterJours, ecartJours, parseISO } from './dates.js';
+
 let data = null;
+let recalages = []; // [{ pivot: "AAAA-MM-JJ", semaines: 2 }, ...] (voir Réglages)
+let calendrier = []; // les jours du programme, placés sur le calendrier réel
 const parDate = new Map();
 
 export async function chargerProgramme() {
   const rep = await fetch('data/programme-tennis-2027.json');
   if (!rep.ok) throw new Error('Programme introuvable');
   data = await rep.json();
-  parDate.clear();
-  for (const j of data.jours) parDate.set(j.date, j);
+  construireCalendrier();
   return data;
 }
 
 export const programme = () => data;
 export const jourDuProgramme = (iso) => parDate.get(iso) || null;
-export const premierJour = () => data.jours[0].date;
-export const dernierJour = () => data.jours[data.jours.length - 1].date;
+export const joursDuCalendrier = () => calendrier;
+export const premierJour = () => calendrier[0].date;
+export const dernierJour = () => calendrier[calendrier.length - 1].date;
+export const dateMatchInitiale = () => data.jours[data.jours.length - 1].date;
+export const recalagesActifs = () => recalages;
+
+// ---------- Recalage du programme ----------
+//
+// Un recalage { pivot, semaines } décale tout ce qui suit le lundi « pivot » :
+//   semaines > 0 : la semaine juste avant le pivot est répétée « semaines » fois, puis la suite reprend ;
+//   semaines < 0 : les semaines qui suivent le pivot sont sautées.
+// On décale toujours par semaines entières pour garder la semaine type (lundi tennis, mardi jambes…).
+// Les jours déjà passés (avant le pivot) ne bougent jamais.
+
+export function appliquerRecalages(liste) {
+  recalages = Array.isArray(liste) ? liste : [];
+  if (data) construireCalendrier();
+}
+
+// Date du calendrier → date d'origine dans le JSON (et indique si c'est une semaine répétée).
+function versDateProgramme(iso) {
+  let d = iso;
+  let repete = false;
+  for (let i = recalages.length - 1; i >= 0; i--) {
+    const { pivot, semaines: k } = recalages[i];
+    if (d < pivot) continue;
+    const ecart = ecartJours(pivot, d);
+    if (k > 0 && ecart < 7 * k) {
+      d = ajouterJours(pivot, -7 + (ecart % 7));
+      repete = true;
+    } else {
+      d = ajouterJours(d, -7 * k);
+    }
+  }
+  return { date: d, repete };
+}
+
+function construireCalendrier() {
+  const origine = new Map(data.jours.map((j) => [j.date, j]));
+  const finOrigine = dateMatchInitiale();
+  const marge = recalages.reduce((s, r) => s + Math.abs(r.semaines), 0) * 7 + 7;
+  const limite = ajouterJours(finOrigine, marge);
+  parDate.clear();
+  calendrier = [];
+  for (let d = data.jours[0].date; d <= limite; d = ajouterJours(d, 1)) {
+    const { date, repete } = versDateProgramme(d);
+    const j = origine.get(date);
+    if (!j) continue;
+    const copie = { ...j, date: d, dateProgramme: date, repete };
+    parDate.set(d, copie);
+    calendrier.push(copie);
+    if (date === finOrigine && !repete) break;
+  }
+}
+
+// Propose un recalage pour une nouvelle date de match. Renvoie null si rien à faire,
+// ou { semaines, pivot, nouveauMatch, impossible? } — rien n'est appliqué ici.
+export function proposerRecalage(nouvelleDate, aujourdhui) {
+  const actuel = dernierJour();
+  const semaines = Math.round(ecartJours(actuel, nouvelleDate) / 7);
+  if (semaines === 0) return null;
+  // Pivot : le lundi qui suit aujourd'hui (la semaine en cours ne bouge pas).
+  const depart = aujourdhui < premierJour() ? ajouterJours(premierJour(), -1) : aujourdhui;
+  let pivot = ajouterJours(depart, 1);
+  while (parseISO(pivot).getDay() !== 1) pivot = ajouterJours(pivot, 1);
+  const nouveauMatch = ajouterJours(actuel, 7 * semaines);
+  let impossible = null;
+  if (pivot > actuel) impossible = 'Le programme est déjà dans sa dernière semaine.';
+  else if (semaines < 0 && ajouterJours(pivot, -7 * semaines) > ajouterJours(actuel, -7)) {
+    impossible = 'Il ne reste pas assez de semaines pour avancer le match autant.';
+  }
+  return { semaines, pivot, nouveauMatch, impossible };
+}
 
 export function vacances(iso) {
   return (data.vacances_scolaires_zone_C || []).find((v) => iso >= v.debut && iso <= v.fin) || null;
 }
 
 export function estJourDeTest(iso) {
-  return (data.dates_tests || []).includes(iso);
+  const j = parDate.get(iso);
+  return !!j && !j.repete && (data.dates_tests || []).includes(j.dateProgramme);
+}
+
+// Les dates de tests, placées sur le calendrier réel (après recalage éventuel).
+export function datesDesTests() {
+  return (data.dates_tests || []).map((d) => {
+    const j = calendrier.find((x) => x.dateProgramme === d && !x.repete);
+    return j ? j.date : d;
+  });
 }
 
 // Le JSON donne des noms de couleur ("bleu"...) ; on les traduit en couleurs lisibles au soleil.
@@ -69,7 +152,7 @@ export function routine(cle, bloc) {
     return {
       nom: 'Tests physiques',
       exercices: data.tests.map((t) => ({ nom: t.nom, reps: `${t.protocole} (${t.unite})` })),
-      regles: ['Notez vos résultats : la saisie arrivera dans l\'écran « Suivi ».'],
+      regles: ['Saisissez vos résultats dans l\'écran « Suivi ».'],
     };
   }
   const r = data.routines[cle];

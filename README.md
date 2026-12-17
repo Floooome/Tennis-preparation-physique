@@ -14,14 +14,52 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/programme.js` | Lecture du programme et découpage des séances en exercices |
 | `js/store.js` | Enregistrement du suivi sur le téléphone |
 | `js/bilan.js` | Calculs partagés (séance faite ou non…) |
-| `js/ecrans/*.js` | Un fichier par écran |
+| `js/graphique.js` | Les courbes (SVG, sans bibliothèque) |
+| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, routines, suivi, reglages |
 | `sw.js` | Fonctionnement hors connexion |
 | `manifest.webmanifest`, `icons/` | Installation sur l'écran d'accueil |
 
 ## Où sont mes données ?
 
 Le suivi (cases cochées, douleurs, fatigue, notes) est enregistré **dans le navigateur du téléphone**.
-Il n'est envoyé nulle part. L'écran « Réglages » permettra d'exporter / importer une sauvegarde.
+Il n'est envoyé nulle part. Dans « Réglages » : **Exporter mes données** télécharge un fichier JSON
+(à garder dans votre Drive ou à vous envoyer par e-mail) ; **Importer une sauvegarde** le recharge,
+par exemple sur un nouveau téléphone. Un rappel apparaît sur l'écran « Aujourd'hui » si le dernier
+export date de plus de 7 jours.
+
+⚠️ Sur iPhone, installez l'application sur l'écran d'accueil (voir plus bas) : Safari peut effacer
+les données des sites ouverts seulement dans le navigateur s'ils ne sont pas utilisés pendant plusieurs jours.
+
+## Changer la date du match
+
+Dans « Réglages », saisissez la nouvelle date. L'application **propose** un recalage, sans rien
+appliquer tant que vous n'avez pas répondu « Oui » :
+- match plus tard : la dernière semaine terminée est répétée, puis la suite est décalée ;
+- match plus tôt : les semaines qui suivent sont sautées.
+
+Le décalage se fait par semaines entières (pour garder lundi tennis, mardi jambes…). Les jours passés et
+la semaine en cours ne bougent jamais. « Annuler le dernier recalage » revient en arrière.
+
+## Mettre en ligne avec GitHub Pages
+
+1. Sur github.com, ouvrez le dépôt → **Settings** → en bas, **Danger Zone** → **Change visibility** → **Make public**.
+2. **Settings** → **Pages** (menu de gauche) → *Source* : **Deploy from a branch** → choisissez la branche
+   et le dossier **/ (root)** → **Save**.
+3. Après 1 à 2 minutes, l'adresse s'affiche en haut de la page **Pages** :
+   https://floooome.github.io/tennis-preparation-physique/
+
+Chaque modification envoyée sur cette branche met le site à jour automatiquement (1 à 2 minutes).
+
+## Installer sur le téléphone
+
+**iPhone (Safari obligatoire)** : ouvrez l'adresse → bouton **Partager** (carré avec une flèche) →
+**Sur l'écran d'accueil** → **Ajouter**.
+
+**Android (Chrome)** : ouvrez l'adresse → menu **⋮** → **Ajouter à l'écran d'accueil** (ou **Installer l'application**).
+
+Ouvrez ensuite l'application une fois avec du réseau : elle est alors enregistrée et fonctionne sans connexion.
+⚠️ Les données de l'application installée et celles du navigateur sont séparées sur iPhone : faites
+vos saisies dans l'application installée (ou exportez / importez pour passer de l'un à l'autre).
 
 ## Tester sur un ordinateur
 

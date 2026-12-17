@@ -3,13 +3,17 @@
 // Adresses (après le #) :
 //   #/jour/2027-01-12        → détail d'un jour (l'écran « Aujourd'hui »)
 //   #/calendrier/2027-01     → calendrier du mois
-//   #/routines, #/suivi, #/reglages → à venir
+//   #/routines/tibia/guide   → fiches et séance guidée
+//   #/suivi, #/reglages
 
-import { chargerProgramme, premierJour, dernierJour } from './programme.js';
-import { demanderPersistance, stockageDisponible } from './store.js';
+import { chargerProgramme, premierJour, dernierJour, appliquerRecalages } from './programme.js';
+import { demanderPersistance, stockageDisponible, reglages } from './store.js';
 import { aujourdhuiISO } from './dates.js';
 import { afficherJour } from './ecrans/aujourdhui.js';
 import { afficherCalendrier } from './ecrans/calendrier.js';
+import { afficherRoutines } from './ecrans/routines.js';
+import { afficherSuivi } from './ecrans/suivi.js';
+import { afficherReglages } from './ecrans/reglages.js';
 
 const racine = document.getElementById('ecran');
 
@@ -20,29 +24,25 @@ function jourParDefaut() {
   return a;
 }
 
-function bientot(nom) {
-  racine.innerHTML = `
-    <section class="carte vide">
-      <h1>${nom}</h1>
-      <p>Cet écran arrive dans la prochaine étape.</p>
-    </section>`;
-}
+let nettoyer = null; // arrête un minuteur en cours quand on change d'écran
 
 function router() {
-  const [, ecran = 'jour', param] = location.hash.split('/');
+  const [, ecran = 'jour', param, mode] = location.hash.split('/');
+  if (nettoyer) nettoyer();
+  nettoyer = null;
 
   switch (ecran) {
     case 'calendrier':
       afficherCalendrier(racine, param);
       break;
     case 'routines':
-      bientot('Routines');
+      nettoyer = afficherRoutines(racine, param, mode);
       break;
     case 'suivi':
-      bientot('Suivi');
+      afficherSuivi(racine);
       break;
     case 'reglages':
-      bientot('Réglages');
+      afficherReglages(racine);
       break;
     default: {
       const iso = param && /^\d{4}-\d{2}-\d{2}$/.test(param) ? param : jourParDefaut();
@@ -67,6 +67,7 @@ function afficherErreur(e) {
 async function demarrer() {
   try {
     await chargerProgramme();
+    appliquerRecalages(reglages().recalages);
   } catch (e) {
     afficherErreur(e);
     return;
