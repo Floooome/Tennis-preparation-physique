@@ -14,7 +14,8 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/programme.js` | Lecture du programme et découpage des séances en exercices |
 | `js/store.js` | Enregistrement du suivi sur le téléphone |
 | `js/bilan.js` | Calculs partagés (séance faite ou non, compteurs) |
-| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, suivi, reperes (repères du coach, lus dans la clé `reperes_coach` du programme), reglages |
+| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, suivi, reperes (repères du coach, lus dans la clé `reperes_coach` du programme), questionnaire (plan sur mesure), reglages |
+| `js/generateur.js`, `data/plan-sur-mesure.json` | Plan sur mesure : le code qui assemble les séances, et le contenu (exercices par bloc et par matériel, zones, mobilité GOWOD) |
 | `js/duree.js` | Durée affichée sous le nom de chaque séance (estimée quand le programme ne l'écrit pas) |
 | `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
 | `data/illustrations.json` | Quel texte d'exercice → quelle image (liste « correspondances », dans l'ordre) |
@@ -33,6 +34,21 @@ export date de plus de 7 jours.
 
 ⚠️ Sur iPhone, installez l'application sur l'écran d'accueil (voir plus bas) : Safari peut effacer
 les données des sites ouverts seulement dans le navigateur s'ils ne sont pas utilisés pendant plusieurs jours.
+
+## Plan sur mesure (questionnaire)
+
+Au premier lancement, l'application pose quelques questions : objectif et date, zones à renforcer en priorité
+(dans l'ordre), jours de tennis, nombre de séances et durée maximale, matériel. Elle fabrique alors un plan
+complet jusqu'à la date de l'objectif : 4 blocs (fondations, force, puissance, affûtage), une semaine allégée
+sur 4, des exercices ajoutés pour chaque zone prioritaire et une séance de mobilité ciblée.
+On peut aussi choisir « Garder le programme du coach ».
+
+- Le plan est enregistré sur le téléphone (avec le suivi, donc aussi dans l'export JSON).
+- Réglages → « Refaire le questionnaire » : les jours déjà passés et les cases cochées sont gardés.
+- Réglages → « Revenir au programme du coach » : le fichier du coach reprend la main.
+- Pour changer les exercices proposés : `data/plan-sur-mesure.json` (une variante par matériel).
+- Mobilité : exercices choisis dans la bibliothèque gratuite [GOWOD](https://www.gowod.app/fr/mobility-exercises) ;
+  les consignes courtes sont rédigées ici, la vidéo s'ouvre sur le site GOWOD (lien « ▶ Vidéo GOWOD »).
 
 ## Les illustrations d'exercices
 

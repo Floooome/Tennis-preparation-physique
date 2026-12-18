@@ -566,3 +566,43 @@ h2 small { font-weight: 400; color: var(--doux); font-size: .8em; }
 #visionneuse::backdrop { background: rgba(10, 20, 35, .7); }
 .visionneuse-contenu { padding: 14px 14px 16px; }
 .visionneuse-titre { margin: 0 0 4px; font-weight: 800; font-size: 1.05rem; }
+
+/* ---------- Questionnaire (plan sur mesure) ---------- */
+
+.progres-questions { display: flex; gap: 4px; margin: 0 4px 6px; }
+.progres-questions i { flex: 1; height: 8px; border-radius: 4px; background: #d6dae1; }
+.progres-questions i.fait { background: var(--ok); }
+.progres-questions i.actuel { background: var(--accent); }
+.questionnaire h2 { margin-bottom: 10px; }
+.choix { display: grid; gap: 8px; }
+.option {
+  display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px;
+  border: 2px solid var(--bord); border-radius: 12px; background: #fff;
+  font: inherit; font-weight: 600; text-align: left; cursor: pointer; color: var(--texte);
+}
+.option input { width: 22px; height: 22px; accent-color: var(--accent); flex: none; }
+.option.choisie { border-color: var(--accent); background: #eef5ff; }
+.zones .rang {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--bord);
+  display: inline-flex; align-items: center; justify-content: center; font-weight: 800;
+}
+.zones .option.choisie .rang { background: var(--accent); border-color: var(--accent); color: #fff; }
+.champ { width: 100%; min-height: 48px; font: inherit; padding: 6px 10px; border: 2px solid var(--bord); border-radius: 10px; }
+.jours-semaine { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.jour-choix, .segment {
+  min-height: 46px; border: 2px solid var(--bord); border-radius: 10px; background: #fff;
+  font: inherit; font-weight: 700; color: var(--texte); cursor: pointer; padding: 0;
+}
+.jour-choix { text-transform: capitalize; }
+.jour-choix.choisi, .segment.choisi { background: var(--accent); border-color: var(--accent); color: #fff; }
+.segments { display: flex; gap: 6px; }
+.segments .segment { flex: 1; }
+.navigation-questions { display: flex; gap: 10px; margin: 12px 0; }
+.navigation-questions .bouton { flex: 1; }
+.valider-plan { background: var(--ok); }
+.message-questionnaire { color: #b3261e; font-weight: 700; min-height: 1.2em; margin: 6px 4px 0; }
+.recap { margin: 0 0 10px; padding-left: 1.2em; }
+.recap li { padding: 4px 0; }
+.lien.bloc { display: block; }
+.info-mobilite { margin: -4px 0 8px 42px; font-size: .85rem; color: var(--doux); }
+.info-mobilite a { color: var(--accent); font-weight: 700; white-space: nowrap; }

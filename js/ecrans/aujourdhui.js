@@ -9,6 +9,7 @@ import { ajouterJours, aujourdhuiISO, formatLong, ecartJours } from '../dates.js
 import { esc, suivreDepliables, surGlisser } from '../ui.js';
 import { vignette } from '../illustrations.js';
 import { dureeSeance } from '../duree.js';
+import { mobiliteGowod } from '../generateur.js';
 
 const TYPES_AVEC_ECHAUFFEMENT = ['renfo', 'cardio'];
 
@@ -136,6 +137,14 @@ function carteSeance(iso, jour, seance, si, suivi) {
     </section>`;
 }
 
+// Consigne et lien vers la vidéo GOWOD pour les exercices de mobilité du plan sur mesure.
+function infoMobilite(texte) {
+  const m = mobiliteGowod(texte);
+  if (!m) return '';
+  return `<p class="info-mobilite">${esc(m.consigne)}
+    <a href="${esc(m.url)}" target="_blank" rel="noopener">▶ Vidéo GOWOD</a></p>`;
+}
+
 // Nombre d'exercices cochés (les exercices d'une routine comptent un par un).
 function avancement(jour, seance, si, suivi) {
   const exos = suivi.exos || {};
@@ -170,6 +179,7 @@ function ligneExercice(iso, jour, item, cle, suivi) {
           </label>
           ${vignette(item.texte)}
         </div>
+        ${infoMobilite(item.texte)}
       </li>`;
   }
 

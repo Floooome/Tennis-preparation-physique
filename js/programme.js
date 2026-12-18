@@ -1,9 +1,11 @@
 // Lecture du programme (data/programme-tennis-2027.json) et petites aides autour.
 // Le contenu des séances n'est jamais réécrit ici : on le lit et on le découpe pour l'affichage.
+// Si un plan sur mesure a été créé (questionnaire), ses jours remplacent ceux du programme du coach.
 
 import { ajouterJours, ecartJours, parseISO } from './dates.js';
 
 let data = null;
+let coach = null; // jours et blocs d'origine du programme du coach
 let recalages = []; // [{ pivot: "AAAA-MM-JJ", semaines: 2 }, ...] (voir Réglages)
 let calendrier = []; // les jours du programme, placés sur le calendrier réel
 const parDate = new Map();
@@ -12,9 +14,18 @@ export async function chargerProgramme() {
   const rep = await fetch('data/programme-tennis-2027.json');
   if (!rep.ok) throw new Error('Programme introuvable');
   data = await rep.json();
+  coach = { jours: data.jours, blocs: data.blocs };
   construireCalendrier();
   return data;
 }
+
+// Plan actif : plan sur mesure ({ jours, blocs }) ou, si null, programme du coach.
+export function utiliserPlan(plan) {
+  data.jours = plan ? plan.jours : coach.jours;
+  data.blocs = plan ? plan.blocs : coach.blocs;
+  construireCalendrier();
+}
+export const programmeDuCoach = () => coach;
 
 export const programme = () => data;
 export const jourDuProgramme = (iso) => parDate.get(iso) || null;

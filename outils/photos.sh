@@ -62,6 +62,9 @@ cercles-hanches Standing_Hip_Circles
 pont-une-jambe Single_Leg_Glute_Bridge
 nordic Natural_Glute_Ham_Raise
 bucheron Standing_Cable_Wood_Chop
+rowing-inverse Inverted_Row
+marche-laterale Monster_Walk
+abduction Side_Leg_Raises
 LISTE
 
 echo "Photos prêtes dans illustrations/photos/"

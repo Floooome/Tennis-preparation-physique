@@ -1,0 +1,221 @@
+{
+ "_aide": "Contenu du plan sur mesure (questionnaire de départ). Le code (js/generateur.js) assemble les séances à partir de ces listes. Une variante par matériel : aucun < elastiques < halteres < salle ; on prend la meilleure disponible. Les doses (3×12…) sont celles du bloc Fondations ; en semaine allégée, le nombre de séries passe à 2.",
+ "questions": {
+  "objectifs": [
+   {"id": "competition", "nom": "Compétition / matchs par équipes"},
+   {"id": "tournoi", "nom": "Tournoi"},
+   {"id": "reprise", "nom": "Reprise après une blessure"},
+   {"id": "forme", "nom": "Être en forme, sans échéance précise"}
+  ],
+  "zones": [
+   {"id": "epaule", "nom": "Épaule"},
+   {"id": "coude", "nom": "Coude et poignet"},
+   {"id": "dos", "nom": "Haut du dos"},
+   {"id": "lombaires", "nom": "Bas du dos"},
+   {"id": "tronc", "nom": "Tronc (rotation, gainage)"},
+   {"id": "hanches", "nom": "Hanches et fessiers"},
+   {"id": "ischios", "nom": "Ischio-jambiers"},
+   {"id": "genoux", "nom": "Genoux et cuisses"},
+   {"id": "mollets", "nom": "Mollets, tibias, chevilles"}
+  ],
+  "materiel": [
+   {"id": "aucun", "nom": "Rien (poids du corps)"},
+   {"id": "elastiques", "nom": "Élastiques"},
+   {"id": "halteres", "nom": "Haltères et élastiques à la maison"},
+   {"id": "salle", "nom": "Salle de sport"}
+  ],
+  "durees": [30, 45, 60, 90],
+  "seances_par_semaine": [2, 3, 4, 5]
+ },
+
+ "blocs": [
+  {"num": 1, "nom": "Fondations", "part": 0.3},
+  {"num": 2, "nom": "Force", "part": 0.25},
+  {"num": 3, "nom": "Puissance et vitesse", "part": 0.25},
+  {"num": 4, "nom": "Spécifique tennis et affûtage", "part": 0.2}
+ ],
+
+ "seances": {
+  "A": {
+   "titre": "Jambes",
+   "type": "renfo",
+   "nom_seance": "Séance A",
+   "par_bloc": {
+    "1": [
+     {"aucun": "squat poids du corps 3×15", "halteres": "squat gobelet 3×12"},
+     {"aucun": "fente arrière 3×10/jambe", "halteres": "fente arrière avec haltères 3×10/jambe"},
+     {"aucun": "pont fessier 3×15"},
+     {"aucun": "mollets 3×15"}
+    ],
+    "2": [
+     {"aucun": "squat lent (descente 3 s) 4×12", "halteres": "squat gobelet lourd 4×8", "salle": "squat/presse 4×6–8"},
+     {"aucun": "pont fessier une jambe 3×10/jambe", "halteres": "soulevé jambes tendues 4×8"},
+     {"aucun": "fente bulgare 3×10/jambe", "halteres": "fente bulgare avec haltères 3×8/jambe"},
+     {"aucun": "mollets une jambe 3×12/jambe", "halteres": "mollets lestés 3×12"}
+    ],
+    "3": [
+     {"aucun": "squat sauté 4×5"},
+     {"aucun": "saut sans élan 4×4"},
+     {"aucun": "fente bulgare 3×8/jambe", "halteres": "fente bulgare lourde 3×6/jambe"},
+     {"aucun": "mollets 3×15"}
+    ],
+    "4": [
+     {"aucun": "squat sauté 3×4", "halteres": "squat gobelet 3×5", "salle": "squat 3×5"},
+     {"aucun": "saut sans élan 3×3"},
+     {"aucun": "pont fessier une jambe 2×10/jambe", "halteres": "soulevé jambes tendues 3×6"},
+     {"aucun": "mollets 2×15"}
+    ]
+   }
+  },
+  "B1": {
+   "titre": "Haut du corps 1 (force)",
+   "type": "renfo",
+   "nom_seance": "Séance B1",
+   "par_bloc": {
+    "1": [
+     {"aucun": "pompes 3×12–15"},
+     {"aucun": "rowing serviette sous une table 3×12", "elastiques": "rowing élastique 3×15"},
+     {"aucun": "Y-T-W 2×10", "elastiques": "face pull 3×15"},
+     {"aucun": "planche 3×40 s"}
+    ],
+    "2": [
+     {"aucun": "pompes pieds surélevés 4×8–10", "halteres": "développé couché prise neutre 4×6–8"},
+     {"aucun": "rowing serviette sous une table 4×10", "halteres": "rowing haltère 4×6–8"},
+     {"aucun": "tractions 4×max", "elastiques": "tractions ou tirage élastique 4×max"},
+     {"aucun": "gainage anti-rotation 3×10", "elastiques": "Pallof press 3×10"}
+    ],
+    "3": [
+     {"aucun": "pompes explosives 3×6"},
+     {"aucun": "tractions 3×max"},
+     {"aucun": "rowing serviette sous une table 4×8", "halteres": "rowing lourd 4×6"},
+     {"aucun": "gainage anti-rotation 3×10", "halteres": "médecine-ball rotatif 4×6/côté"}
+    ],
+    "4": [
+     {"aucun": "pompes 2×10"},
+     {"aucun": "tractions 2×max"},
+     {"aucun": "rowing serviette sous une table 3×8", "halteres": "rowing 3×6"},
+     {"aucun": "gainage anti-rotation 3×10", "halteres": "médecine-ball 3×5/côté"}
+    ]
+   }
+  },
+  "B2": {
+   "titre": "Haut du corps 2",
+   "type": "renfo",
+   "nom_seance": "Séance B2",
+   "par_bloc": {
+    "1": [
+     {"aucun": "pompes inclinées 3×10"},
+     {"aucun": "rowing serviette sous une table 3×12", "halteres": "rowing un bras 3×12"},
+     {"aucun": "Y-T-W 2×10", "halteres": "élévations latérales légères 3×12"},
+     {"aucun": "gainage latéral 3×30 s"}
+    ],
+    "2": [
+     {"aucun": "pompes 3×12", "halteres": "développé haltères incliné 3×10"},
+     {"aucun": "rowing serviette sous une table 3×12", "elastiques": "tirage horizontal 3×12"},
+     {"aucun": "Y-T-W 2×10", "elastiques": "face pull 3×15"},
+     {"aucun": "gainage latéral 3×30 s"}
+    ],
+    "3": [
+     {"aucun": "pompes 3×12"},
+     {"aucun": "rowing serviette sous une table 3×10", "halteres": "rowing 3×10"},
+     {"aucun": "Y-T-W 2×10"},
+     {"aucun": "gainage anti-rotation 3×10"}
+    ],
+    "4": [
+     {"aucun": "pompes 2×10"},
+     {"aucun": "rowing serviette sous une table 2×12", "elastiques": "tirage 2×12"},
+     {"aucun": "gainage 2×30 s"}
+    ]
+   }
+  },
+  "C": {
+   "titre": "Cardio",
+   "type": "cardio",
+   "nom_seance": "Séance C",
+   "par_bloc": {
+    "1": [{"aucun": "côtes en marche rapide 30 min"}, {"aucun": "6 accélérations progressives"}],
+    "2": [{"aucun": "6 × 3 min allure soutenue / 1 min 30 lent (vélo ou course sur terrain souple)"}, {"aucun": "6 accélérations"}],
+    "3": [{"aucun": "sprints 5 et 10 m ×8"}, {"aucun": "navettes ×6"}, {"aucun": "puis 10 × 15 s vite / 15 s lent"}],
+    "4": [{"aucun": "étoile 5 plots ×6"}, {"aucun": "4 coins ×6"}, {"aucun": "puis 12 × 8 s / 20 s récup"}]
+   }
+  }
+ },
+
+ "zones": {
+  "epaule": {
+   "B1": [{"aucun": "protocole épaule/coude", "routine": true}],
+   "seance_en_plus": "routine épaule arrière 15 min",
+   "mobilite": ["passages-epaules", "overhead-activation", "rotations-externes-elastique", "shoulder-flaps"]
+  },
+  "coude": {
+   "B2": [{"aucun": "avant-bras excentrique 3×15"}],
+   "B1": [{"aucun": "protocole épaule/coude", "routine": true}],
+   "mobilite": ["avant-bras-actif", "extenseurs-poignet", "cercles-avant-bras"]
+  },
+  "dos": {
+   "B1": [{"aucun": "Y-T-W 2×10", "elastiques": "face pull 3×15"}],
+   "B2": [{"aucun": "Y-T-W 2×10"}],
+   "mobilite": ["chat-vache", "priere", "rotation-buste-penche"]
+  },
+  "lombaires": {
+   "A": [{"aucun": "bird dog 3×10/côté"}],
+   "B2": [{"aucun": "gainage latéral 3×30 s"}],
+   "mobilite": ["chat-vache", "piriforme-assis", "bascules-jambes-croisees"]
+  },
+  "tronc": {
+   "B1": [{"aucun": "gainage anti-rotation 3×10", "elastiques": "rotation bûcheron 3×10/côté"}],
+   "B2": [{"aucun": "gainage latéral 3×30 s"}],
+   "mobilite": ["arc-en-ciel", "rotations-elastique", "rotation-buste-penche"]
+  },
+  "hanches": {
+   "A": [{"aucun": "abduction de hanche debout 3×15/côté", "elastiques": "marche latérale à l'élastique 3×12/côté"}],
+   "mobilite": ["90-90", "chevalier", "pigeon", "ouverture-hanche-t"]
+  },
+  "ischios": {
+   "A": [{"aucun": "ischios excentriques (pont fessier une jambe) 2×10/jambe", "bloc_min": 1, "bloc_max": 1},
+         {"aucun": "ischios excentriques (nordic assisté) 3×5", "bloc_min": 2, "bloc_max": 2},
+         {"aucun": "ischios excentriques (nordic) 3×5", "bloc_min": 3, "bloc_max": 3},
+         {"aucun": "ischios excentriques (nordic) 2×4", "bloc_min": 4, "bloc_max": 4}],
+   "mobilite": ["balancers-jambe", "chevalier-ischios", "accroupi-debout"]
+  },
+  "genoux": {
+   "A": [{"aucun": "step-down excentrique 3×8/jambe"}],
+   "mobilite": ["quadriceps", "chevalier", "v-actif"]
+  },
+  "mollets": {
+   "A": [{"aucun": "protocole tibia", "routine": true}],
+   "seance_en_plus_mobilite": "protocole tibia",
+   "mobilite": ["cheville", "mollet-mur", "achille-mur"]
+  }
+ },
+
+ "mobilite_gowod": {
+  "_aide": "Exercices de mobilité choisis dans la bibliothèque gratuite GOWOD (https://www.gowod.app/fr/mobility-exercises). Les consignes sont résumées ici ; la vidéo est sur la page GOWOD (lien affiché dans l'application).",
+  "passages-epaules": {"nom": "passages d'épaules à l'élastique 2×10", "materiel": "elastiques", "repli": "overhead-activation", "slug": "band-pass", "consigne": "Bras tendus, élastique large, passer devant puis derrière sans plier les coudes."},
+  "overhead-activation": {"nom": "activation bras au-dessus de la tête 2×10", "materiel": "aucun", "slug": "overhead-activation", "consigne": "Dos plaqué, monter les bras le plus haut possible sans cambrer."},
+  "rotations-externes-elastique": {"nom": "rotations externes doubles à l'élastique 2×12", "materiel": "elastiques", "repli": "shoulder-flaps", "slug": "double-external-band-rotations", "consigne": "Coudes collés au corps, écarter les avant-bras en serrant les omoplates."},
+  "shoulder-flaps": {"nom": "battements d'épaules 2×10", "materiel": "aucun", "slug": "shoulder-flaps", "consigne": "Mouvements souples et amples, sans douleur."},
+  "avant-bras-actif": {"nom": "étirement actif des avant-bras 2×30 s", "materiel": "aucun", "slug": "forearms-active-stretch", "consigne": "Paumes au sol, doigts vers soi, reculer doucement le buste."},
+  "extenseurs-poignet": {"nom": "étirement des extenseurs du poignet 2×30 s", "materiel": "aucun", "slug": "manual-extensor-forearm-stretch", "consigne": "Bras tendu, plier le poignet vers le bas avec l'autre main."},
+  "cercles-avant-bras": {"nom": "cercles des poignets en appui 2×10", "materiel": "aucun", "slug": "forearms-circle-stretch", "consigne": "Mains au sol, faire des cercles lents avec les épaules au-dessus des poignets."},
+  "chat-vache": {"nom": "chat-vache 2×10", "materiel": "aucun", "slug": "cat-cow", "consigne": "À quatre pattes, enrouler puis creuser le dos, une vertèbre après l'autre."},
+  "priere": {"nom": "étirement en prière 2×30 s", "materiel": "aucun", "slug": "the-prayer-stretch", "consigne": "À genoux, fesses vers les talons, bras loin devant, poitrine vers le sol."},
+  "rotation-buste-penche": {"nom": "rotation buste penché 2×8/côté", "materiel": "aucun", "slug": "bent-over-locked-rotation", "consigne": "Buste penché, bassin fixe, ouvrir un bras vers le plafond en suivant des yeux."},
+  "piriforme-assis": {"nom": "étirement du piriforme assis 2×30 s/côté", "materiel": "aucun", "slug": "seated-piriformis-stretch", "consigne": "Cheville sur le genou opposé, dos droit, pencher le buste en avant."},
+  "bascules-jambes-croisees": {"nom": "bascules jambes croisées 2×8/côté", "materiel": "aucun", "slug": "crossed-side-to-side", "consigne": "Allongé, laisser tomber les genoux d'un côté puis de l'autre, épaules au sol."},
+  "arc-en-ciel": {"nom": "étirement arc-en-ciel 2×30 s/côté", "materiel": "aucun", "slug": "rainbow-stretch", "consigne": "Bras au-dessus de la tête, s'incliner sur le côté en allongeant tout le flanc."},
+  "rotations-elastique": {"nom": "rotations du tronc à l'élastique 2×10/côté", "materiel": "elastiques", "repli": "rotation-buste-penche", "slug": "banded-rotations", "consigne": "Bassin face à l'avant, tourner les épaules en contrôlant le retour."},
+  "90-90": {"nom": "90/90 hanches 2×5/côté", "materiel": "aucun", "slug": "90-to-90", "consigne": "Assis, genoux à 90°, basculer les jambes d'un côté à l'autre, buste droit."},
+  "chevalier": {"nom": "fente du chevalier 2×30 s/côté", "materiel": "aucun", "slug": "the-knight-stretch", "consigne": "Un genou au sol, serrer la fesse et avancer le bassin."},
+  "pigeon": {"nom": "pigeon 2×45 s/côté", "materiel": "aucun", "slug": "pigeon", "consigne": "Jambe avant pliée devant soi, jambe arrière tendue, buste qui descend doucement."},
+  "ouverture-hanche-t": {"nom": "ouverture de hanche en T 2×6/côté", "materiel": "aucun", "slug": "t-hip-opener", "consigne": "En équilibre sur une jambe, ouvrir le bassin et le buste sur le côté."},
+  "balancers-jambe": {"nom": "balancers de jambe 2×10/jambe", "materiel": "aucun", "slug": "leg-swing", "consigne": "Une main au mur, balancer la jambe tendue d'avant en arrière, de plus en plus haut."},
+  "chevalier-ischios": {"nom": "chevalier vers ischios 2×8/côté", "materiel": "aucun", "slug": "the-knight-to-hamstring-stretch", "consigne": "Depuis la fente genou au sol, reculer le bassin et tendre la jambe avant."},
+  "accroupi-debout": {"nom": "accroupi-debout 2×8", "materiel": "aucun", "slug": "squat-to-stand", "consigne": "Mains sous les orteils, descendre en squat puis tendre les jambes sans lâcher."},
+  "quadriceps": {"nom": "étirement des quadriceps 2×30 s/jambe", "materiel": "aucun", "slug": "quad-stretch", "consigne": "Talon vers la fesse, genoux serrés, bassin en avant."},
+  "v-actif": {"nom": "étirement en V actif 2×8", "materiel": "aucun", "slug": "active-v-stretch", "consigne": "Assis jambes écartées, buste droit, avancer les mains au sol."},
+  "cheville": {"nom": "mobilisation de cheville 2×10/côté", "materiel": "aucun", "slug": "ankle-mobilization", "consigne": "Pied à plat, pousser le genou vers l'avant au-dessus des orteils, talon au sol."},
+  "mollet-mur": {"nom": "étirement du mollet au mur 2×30 s/jambe", "materiel": "aucun", "slug": "calf-stretch-on-wall", "consigne": "Avant du pied contre le mur, jambe tendue, avancer le bassin."},
+  "achille-mur": {"nom": "étirement d'Achille au mur 2×30 s/jambe", "materiel": "aucun", "slug": "wall-assisted-achilles-stretch", "consigne": "Même position, genou légèrement plié pour étirer le bas du mollet."}
+ }
+}

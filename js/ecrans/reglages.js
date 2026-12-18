@@ -1,4 +1,4 @@
-// Écran « Réglages » : date du match (et recalage du programme), sauvegarde, minuteur.
+// Écran « Réglages » : mon plan (questionnaire), date du match (recalage du programme du coach), sauvegarde.
 
 import {
   dernierJour, dateMatchInitiale, proposerRecalage, appliquerRecalages, recalagesActifs, jourDuProgramme,
@@ -8,6 +8,8 @@ import {
 } from '../store.js';
 import { aujourdhuiISO, formatLong, ajouterJours, ecartJours } from '../dates.js';
 import { esc } from '../ui.js';
+import { contenuPlan } from '../generateur.js';
+import { revenirAuCoach } from './questionnaire.js';
 
 export function afficherReglages(conteneur) {
   const racine = document.createElement('div');
@@ -22,7 +24,9 @@ export function afficherReglages(conteneur) {
   racine.innerHTML = `
     <h1 class="titre-ecran">Réglages</h1>
 
-    <section class="carte">
+    ${cartePlan(g)}
+
+    ${g.choixPlan === 'sur-mesure' ? '' : `<section class="carte">
       <h2>🏆 1re journée des championnats</h2>
       <p>Date retenue : <strong>${esc(formatLong(dateMatch))}</strong>${dateMatch === dateMatchInitiale() ? ' <small>(provisoire)</small>' : ''}</p>
       <p class="aide">Le programme se termine actuellement le ${esc(formatLong(matchProgramme))}.</p>
@@ -37,7 +41,7 @@ export function afficherReglages(conteneur) {
           <button class="bouton secondaire" data-r="revoir">Revoir la proposition de recalage</button>
         </div>` : blocProposition(dateMatch, matchProgramme, proposition)}
       ${blocRecalages()}
-    </section>
+    </section>`}
 
     <section class="carte">
       <h2>💾 Sauvegarde de mes données</h2>
@@ -57,12 +61,24 @@ export function afficherReglages(conteneur) {
 
   const recharger = () => afficherReglages(conteneur);
 
-  racine.querySelector('[data-r="date"]').onclick = () => {
-    const v = racine.querySelector('#date-match').value;
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
-    majReglages((x) => { x.dateMatch = v; });
-    recharger();
-  };
+  const coach = racine.querySelector('[data-r="coach"]');
+  if (coach) {
+    coach.onclick = () => {
+      if (!confirm('Revenir au programme du coach ? Le plan sur mesure sera oublié (vos cases cochées sont gardées).')) return;
+      revenirAuCoach();
+      recharger();
+    };
+  }
+
+  const boutonDate = racine.querySelector('[data-r="date"]'); // absent avec un plan sur mesure
+  if (boutonDate) {
+    boutonDate.onclick = () => {
+      const v = racine.querySelector('#date-match').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+      majReglages((x) => { x.dateMatch = v; });
+      recharger();
+    };
+  }
 
   const ok = racine.querySelector('[data-r="recaler"]');
   if (ok) ok.onclick = () => {
@@ -181,4 +197,32 @@ function blocRecalages() {
       <ul>${liste.map((r) => `<li>${r.semaines > 0 ? '+' : ''}${r.semaines} semaine(s) à partir du ${esc(formatLong(r.pivot))}</li>`).join('')}</ul>
       <button class="bouton secondaire" data-r="annuler">Annuler le dernier recalage</button>
     </div>`;
+}
+
+// Carte « Mon plan » : plan sur mesure (réponses au questionnaire) ou programme du coach.
+function cartePlan(g) {
+  if (g.choixPlan !== 'sur-mesure' || !g.profil) {
+    return `
+      <section class="carte">
+        <h2>📝 Mon plan</h2>
+        <p>Vous suivez le <strong>programme du coach</strong>.</p>
+        <a class="bouton large" href="#/questionnaire/debut">Créer un plan sur mesure (questionnaire)</a>
+      </section>`;
+  }
+  const q = contenuPlan().questions;
+  const p = g.profil;
+  const nom = (liste, id) => liste.find((x) => x.id === id)?.nom || id;
+  return `
+    <section class="carte">
+      <h2>📝 Mon plan sur mesure</h2>
+      <ul class="recap">
+        <li><strong>Objectif :</strong> ${esc(p.libelle)}, le ${esc(formatLong(p.date))}</li>
+        <li><strong>Zones prioritaires :</strong> ${p.zones.length ? p.zones.map((z, i) => `${i + 1}. ${esc(nom(q.zones, z))}`).join(', ') : 'aucune'}</li>
+        <li><strong>Tennis :</strong> ${p.tennis.length ? esc(p.tennis.join(', ')) : 'aucun jour fixe'} · ${p.seances} séances de prépa par semaine, ${p.duree} min max</li>
+        <li><strong>Matériel :</strong> ${esc(nom(q.materiel, p.materiel))}</li>
+      </ul>
+      <p class="aide">Pour changer la date ou les priorités, refaites le questionnaire : les jours passés sont gardés.</p>
+      <a class="bouton large" href="#/questionnaire/debut">Refaire le questionnaire</a>
+      <button class="bouton secondaire large" data-r="coach">Revenir au programme du coach</button>
+    </section>`;
 }

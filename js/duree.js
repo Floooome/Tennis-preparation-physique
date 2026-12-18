@@ -74,8 +74,20 @@ function dureeRoutine(cle, bloc, series) {
 
 const arrondir = (m) => Math.max(5, Math.round(m / 5) * 5);
 
+// Durée estimée en minutes (la valeur haute), ou null si inconnue. Sert aussi au plan sur mesure.
+export function dureeMinutes(seance, jour) {
+  const d = calculer(seance, jour);
+  return d ? d.max : null;
+}
+
 // seance = résultat de decouperSeance ; renvoie un texte (« ≈ 45 min ») ou '' si inconnue.
 export function dureeSeance(seance, jour) {
+  if (jour.type === 'match') return '';
+  const d = calculer(seance, jour);
+  return d ? formater(d.min, d.max, d.exact) : '';
+}
+
+function calculer(seance, jour) {
   const modifs = seance.modifs.join(' ').toLowerCase();
   const ms = modifs.match(/(\d+)\s*séries/);
   const series = ms ? nombre(ms[1]) : null;
@@ -83,7 +95,7 @@ export function dureeSeance(seance, jour) {
 
   // durée écrite dans le titre (« Cardio doux 30–40 min ») : elle prime
   const dt = seance.titre && seance.titre.match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*min\b/);
-  if (dt) return formater(nombre(dt[1]), nombre(dt[2] || dt[1]), true);
+  if (dt) return { min: nombre(dt[1]), max: nombre(dt[2] || dt[1]), exact: true };
 
   let a = 0;
   let b = 0;
@@ -96,11 +108,11 @@ export function dureeSeance(seance, jour) {
     a += d[0] / divise;
     b += d[1] / divise;
   }
-  if (!connu) return '';
+  if (!connu) return null;
   // durée recopiée telle quelle quand elle est écrite (« sinon 30 min de vélo »)
   const utiles = seance.items.filter((i) => !i.option);
   const exact = utiles.length === 1 && !utiles[0].routine && !/×/.test(utiles[0].texte) && /\d+\s*min/.test(utiles[0].texte);
-  return formater(a, b, exact);
+  return { min: a, max: b, exact };
 }
 
 function formater(a, b, exact) {

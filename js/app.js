@@ -4,8 +4,9 @@
 //   #/jour/2027-01-12        → détail d'un jour (l'écran « Aujourd'hui »)
 //   #/calendrier/2027-01     → calendrier du mois
 //   #/suivi, #/reperes (repères du coach), #/reglages
+//   #/questionnaire           → questions pour le plan sur mesure
 
-import { chargerProgramme, premierJour, dernierJour, appliquerRecalages } from './programme.js';
+import { chargerProgramme, premierJour, dernierJour, appliquerRecalages, utiliserPlan } from './programme.js';
 import { demanderPersistance, stockageDisponible, reglages } from './store.js';
 import { aujourdhuiISO } from './dates.js';
 import { afficherJour } from './ecrans/aujourdhui.js';
@@ -13,6 +14,8 @@ import { afficherCalendrier } from './ecrans/calendrier.js';
 import { afficherSuivi } from './ecrans/suivi.js';
 import { afficherReglages } from './ecrans/reglages.js';
 import { afficherReperes } from './ecrans/reperes.js';
+import { afficherQuestionnaire } from './ecrans/questionnaire.js';
+import { chargerContenuPlan } from './generateur.js';
 import { chargerIllustrations, activerVisionneuse } from './illustrations.js';
 
 const racine = document.getElementById('ecran');
@@ -33,6 +36,9 @@ function router() {
       break;
     case 'suivi':
       afficherSuivi(racine);
+      break;
+    case 'questionnaire':
+      afficherQuestionnaire(racine, param);
       break;
     case 'reperes':
       afficherReperes(racine);
@@ -62,7 +68,8 @@ function afficherErreur(e) {
 
 async function demarrer() {
   try {
-    await Promise.all([chargerProgramme(), chargerIllustrations()]);
+    await Promise.all([chargerProgramme(), chargerIllustrations(), chargerContenuPlan()]);
+    if (reglages().choixPlan === 'sur-mesure' && reglages().plan) utiliserPlan(reglages().plan);
     appliquerRecalages(reglages().recalages);
   } catch (e) {
     afficherErreur(e);
@@ -77,6 +84,8 @@ async function demarrer() {
     router();
     window.scrollTo(0, 0);
   });
+  // Premier lancement : on commence par le questionnaire.
+  if (!reglages().choixPlan) history.replaceState(null, '', '#/questionnaire/debut');
   router();
 }
 

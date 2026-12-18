@@ -463,9 +463,73 @@
    ],
    "anime": true,
    "source": "photo"
+  },
+  "rowing-inverse": {
+   "images": [
+    "illustrations/photos/rowing-inverse-0.jpg",
+    "illustrations/photos/rowing-inverse-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "marche-laterale": {
+   "images": [
+    "illustrations/photos/marche-laterale-0.jpg",
+    "illustrations/photos/marche-laterale-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
+  },
+  "abduction": {
+   "images": [
+    "illustrations/photos/abduction-0.jpg",
+    "illustrations/photos/abduction-1.jpg"
+   ],
+   "anime": true,
+   "source": "photo"
   }
  },
  "correspondances": [
+  {
+   "motif": "rowing serviette sous une table",
+   "illustrations": [
+    "rowing-inverse"
+   ]
+  },
+  {
+   "motif": "marche latérale à l'élastique",
+   "illustrations": [
+    "marche-laterale"
+   ]
+  },
+  {
+   "motif": "abduction de hanche debout",
+   "illustrations": [
+    "abduction"
+   ]
+  },
+  {
+   "motif": "chevalier vers ischios",
+   "illustrations": []
+  },
+  {
+   "motif": "étirement du mollet au mur",
+   "illustrations": [
+    "etirement-mollets"
+   ]
+  },
+  {
+   "motif": "étirement d'achille au mur",
+   "illustrations": [
+    "etirement-mollets"
+   ]
+  },
+  {
+   "motif": "mobilisation de cheville",
+   "illustrations": [
+    "genou-mur"
+   ]
+  },
   {
    "motif": "pont fessier sur une jambe",
    "illustrations": [
