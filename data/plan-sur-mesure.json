@@ -25,7 +25,7 @@
    {"id": "salle", "nom": "Salle de sport"}
   ],
   "durees": [30, 45, 60, 90],
-  "seances_par_semaine": [2, 3, 4, 5]
+  "seances_par_semaine": [2, 3, 4, 5, 6, 7, 8, 9, 10]
  },
 
  "blocs": [
@@ -138,6 +138,19 @@
     "3": [{"aucun": "sprints 5 et 10 m ×8"}, {"aucun": "navettes ×6"}, {"aucun": "puis 10 × 15 s vite / 15 s lent"}],
     "4": [{"aucun": "étoile 5 plots ×6"}, {"aucun": "4 coins ×6"}, {"aucun": "puis 12 × 8 s / 20 s récup"}]
    }
+  },
+  "E": {
+   "_aide": "Cardio doux (endurance tranquille, on peut parler en courant). Séance entière, pas de liste d'exercices. En semaine allégée : texte_allege.",
+   "titre": "Cardio doux",
+   "type": "cardio",
+   "par_bloc": {
+    "1": "Cardio doux 30–40 min (course sur terrain souple, vélo ou natation)",
+    "2": "Cardio doux 30–40 min (course sur terrain souple, vélo ou natation)",
+    "3": "Cardio doux 30–40 min (course sur terrain souple, vélo ou natation)",
+    "4": "Cardio doux 30 min (vélo ou course souple)"
+   },
+   "texte_court": "Cardio doux 25–30 min (vélo ou course souple)",
+   "texte_allege": "Cardio doux 20–25 min (vélo ou course souple)"
   }
  },
 

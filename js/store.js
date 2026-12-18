@@ -42,6 +42,13 @@ export function suiviJour(iso) {
   return etat.jours[iso] || {};
 }
 
+// Quelque chose a-t-il été coché ce jour-là ?
+export function aDuSuivi(iso) {
+  const j = etat.jours[iso];
+  if (!j) return false;
+  return Object.values(j.exos || {}).some(Boolean) || Object.values(j.seances || {}).some(Boolean) || !!j.etirements;
+}
+
 // Modifie le suivi d'un jour puis enregistre immédiatement.
 export function majJour(iso, modifier) {
   const j = etat.jours[iso] || (etat.jours[iso] = {});

@@ -3,9 +3,9 @@
 // Les réponses (profil) et le plan fabriqué sont enregistrés dans les réglages.
 
 import { dateMatchInitiale, joursDuCalendrier, utiliserPlan, appliquerRecalages, vacances } from '../programme.js';
-import { reglages, majReglages, suiviJour } from '../store.js';
+import { reglages, majReglages, aDuSuivi } from '../store.js';
 import { aujourdhuiISO, ajouterJours, formatLong, ecartJours } from '../dates.js';
-import { contenuPlan, genererPlan } from '../generateur.js';
+import { contenuPlan, genererPlan, seancesMaximum, joursDisponibles } from '../generateur.js';
 import { esc } from '../ui.js';
 
 const JOURS = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
@@ -23,7 +23,7 @@ let r = null; // réponses en cours
 
 function reponsesParDefaut() {
   const g = reglages();
-  if (g.profil) return { ...g.profil, zones: [...g.profil.zones], tennis: [...g.profil.tennis] };
+  if (g.profil) return { doubles: false, ...g.profil, zones: [...g.profil.zones], tennis: [...g.profil.tennis] };
   return {
     objectif: 'competition',
     libelle: LIBELLES.competition,
@@ -31,6 +31,7 @@ function reponsesParDefaut() {
     zones: [],
     tennis: ['lundi'],
     seances: 4,
+    doubles: false,
     duree: 45,
     materiel: 'halteres',
   };
@@ -107,14 +108,30 @@ function etapeDispos(q) {
       ${JOURS.map((j) => `<button type="button" class="jour-choix ${r.tennis.includes(j) ? 'choisi' : ''}" data-tennis="${j}" aria-pressed="${r.tennis.includes(j)}">${j.slice(0, 3)}</button>`).join('')}
     </div>
     <p class="etiquette">Séances de préparation physique par semaine (en plus du tennis)</p>
-    <div class="segments">
+    <div class="segments plusieurs-lignes">
       ${q.seances_par_semaine.map((n) => `<button type="button" class="segment ${r.seances === n ? 'choisi' : ''}" data-seances="${n}">${n}</button>`).join('')}
     </div>
+    <p class="etiquette">Journées doubles (cardio le matin, renforcement l'après-midi)</p>
+    <div class="segments">
+      <button type="button" class="segment ${r.doubles ? '' : 'choisi'}" data-doubles="non">Non</button>
+      <button type="button" class="segment ${r.doubles ? 'choisi' : ''}" data-doubles="oui">Oui</button>
+    </div>
+    <p class="aide">${aideDispos()}</p>
     <p class="etiquette">Durée maximale d'une séance</p>
     <div class="segments">
       ${q.durees.map((n) => `<button type="button" class="segment ${r.duree === n ? 'choisi' : ''}" data-duree="${n}">${n} min</button>`).join('')}
     </div>
     <p class="aide">Il reste toujours au moins un jour de repos complet par semaine.</p>`;
+}
+
+// Explique combien de séances rentrent dans la semaine avec les jours de tennis choisis.
+function aideDispos() {
+  const jours = joursDisponibles(r.tennis);
+  const max = seancesMaximum(r);
+  const texte = r.doubles
+    ? `Avec les journées doubles, chaque cardio est placé le matin d'un jour de renforcement : plus de jours de repos. Jusqu'à ${max} séances par semaine sur ${jours} jours.`
+    : `${jours} jours libres pour la préparation physique : jusqu'à ${max} séances par semaine. Pour en faire plus, choisissez les journées doubles.`;
+  return r.seances > max ? `⚠️ ${texte}` : texte;
 }
 
 function etapeMateriel(q) {
@@ -138,7 +155,7 @@ function etapeRecap(q) {
       <li><strong>Objectif :</strong> ${esc(r.libelle)} (${esc(nom(q.objectifs, r.objectif))}), le ${esc(formatLong(r.date))} — environ ${semaines} semaines</li>
       <li><strong>Zones prioritaires :</strong> ${r.zones.length ? r.zones.map((z, i) => `${i + 1}. ${esc(nom(q.zones, z))}`).join(', ') : 'aucune (plan équilibré)'}</li>
       <li><strong>Tennis :</strong> ${r.tennis.length ? esc(r.tennis.join(', ')) : 'aucun jour fixe'}</li>
-      <li><strong>Préparation physique :</strong> ${r.seances} séances par semaine, ${r.duree} min maximum</li>
+      <li><strong>Préparation physique :</strong> ${r.seances} séances par semaine, ${r.duree} min maximum${r.doubles ? ', journées doubles (cardio le matin, renforcement l\'après-midi)' : ''}</li>
       <li><strong>Matériel :</strong> ${esc(nom(q.materiel, r.materiel))}</li>
     </ul>
     <p class="aide">Le plan suit 4 blocs (fondations, force, puissance, affûtage), avec une semaine allégée sur 4.
@@ -195,6 +212,7 @@ function brancher(conteneur, racine, q) {
     };
   });
   racine.querySelectorAll('[data-seances]').forEach((b) => { b.onclick = () => { r.seances = Number(b.dataset.seances); reafficher(); }; });
+  racine.querySelectorAll('[data-doubles]').forEach((b) => { b.onclick = () => { r.doubles = b.dataset.doubles === 'oui'; reafficher(); }; });
   racine.querySelectorAll('[data-duree]').forEach((b) => { b.onclick = () => { r.duree = Number(b.dataset.duree); reafficher(); }; });
 
   const bouton = (nom, fn) => { const b = racine.querySelector(`[data-q="${nom}"]`); if (b) b.onclick = fn; };
@@ -203,6 +221,12 @@ function brancher(conteneur, racine, q) {
     lireChamps();
     if (etape === 0 && r.date < ajouterJours(aujourdhuiISO(), 14)) { message('Choisissez une date dans au moins 2 semaines.'); return; }
     if (etape === 0 && r.date > ajouterJours(aujourdhuiISO(), 365)) { message('Choisissez une date dans moins d\'un an.'); return; }
+    if (etape === 2 && r.seances > seancesMaximum(r)) {
+      message(r.doubles
+        ? `Trop de séances pour vos jours libres : ${seancesMaximum(r)} au maximum, ou retirez un jour de tennis.`
+        : `${seancesMaximum(r)} séances au maximum sans journées doubles. Choisissez « Journées doubles : Oui » ou moins de séances.`);
+      return;
+    }
     etape++;
     reafficher();
   });
@@ -222,12 +246,12 @@ function brancher(conteneur, racine, q) {
 export function creerPlan(profil) {
   const aujourdhui = aujourdhuiISO();
   // Si des cases sont déjà cochées aujourd'hui, le nouveau plan commence demain (pour ne rien décaler).
-  const s = suiviJour(aujourdhui);
-  const dejaCommence = Object.values(s.exos || {}).some(Boolean) || Object.values(s.seances || {}).some(Boolean);
-  const debut = dejaCommence ? ajouterJours(aujourdhui, 1) : aujourdhui;
-  const historique = joursDuCalendrier()
-    .filter((j) => j.date < debut)
-    .map(({ dateProgramme, repete, ...j }) => j);
+  const debut = aDuSuivi(aujourdhui) ? ajouterJours(aujourdhui, 1) : aujourdhui;
+  // Jours passés gardés : seulement à partir du premier jour où quelque chose a été coché
+  // (sinon le plan commencerait avant aujourd'hui avec des jours jamais faits).
+  const passes = joursDuCalendrier().filter((j) => j.date < debut);
+  const premier = passes.findIndex((j) => aDuSuivi(j.date));
+  const historique = (premier < 0 ? [] : passes.slice(premier)).map(({ dateProgramme, repete, ...j }) => j);
   const plan = genererPlan(profil, debut, vacances, historique);
   majReglages((g) => {
     g.profil = profil;

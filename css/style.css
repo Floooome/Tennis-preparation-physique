@@ -597,6 +597,7 @@ h2 small { font-weight: 400; color: var(--doux); font-size: .8em; }
 .jour-choix.choisi, .segment.choisi { background: var(--accent); border-color: var(--accent); color: #fff; }
 .segments { display: flex; gap: 6px; }
 .segments .segment { flex: 1; }
+.segments.plusieurs-lignes { display: grid; grid-template-columns: repeat(5, 1fr); }
 .navigation-questions { display: flex; gap: 10px; margin: 12px 0; }
 .navigation-questions .bouton { flex: 1; }
 .valider-plan { background: var(--ok); }

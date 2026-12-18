@@ -7,7 +7,7 @@
 //   #/questionnaire           → questions pour le plan sur mesure
 
 import { chargerProgramme, premierJour, dernierJour, appliquerRecalages, utiliserPlan } from './programme.js';
-import { demanderPersistance, stockageDisponible, reglages } from './store.js';
+import { demanderPersistance, stockageDisponible, reglages, majReglages, aDuSuivi } from './store.js';
 import { aujourdhuiISO } from './dates.js';
 import { afficherJour } from './ecrans/aujourdhui.js';
 import { afficherCalendrier } from './ecrans/calendrier.js';
@@ -69,7 +69,15 @@ function afficherErreur(e) {
 async function demarrer() {
   try {
     await Promise.all([chargerProgramme(), chargerIllustrations(), chargerContenuPlan()]);
-    if (reglages().choixPlan === 'sur-mesure' && reglages().plan) utiliserPlan(reglages().plan);
+    if (reglages().choixPlan === 'sur-mesure' && reglages().plan) {
+      // Anciens plans : on retire les jours d'avant la création qui n'ont jamais été cochés
+      // (le plan commençait la veille avec un jour du programme du coach).
+      const plan = reglages().plan;
+      let i = 0;
+      while (i < plan.jours.length && plan.jours[i].date < plan.cree && !aDuSuivi(plan.jours[i].date)) i++;
+      if (i > 0) majReglages((g) => { g.plan.jours = g.plan.jours.slice(i); });
+      utiliserPlan(reglages().plan);
+    }
     appliquerRecalages(reglages().recalages);
   } catch (e) {
     afficherErreur(e);

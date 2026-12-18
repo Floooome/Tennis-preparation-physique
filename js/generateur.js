@@ -34,7 +34,12 @@ export function mobiliteGowod(texte) {
 const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 const SEMAINE = ['lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche'];
 const NIVEAUX = ['aucun', 'elastiques', 'halteres', 'salle'];
-const TYPES_PAR_NOMBRE = { 2: ['A', 'B1'], 3: ['A', 'B1', 'C'], 4: ['A', 'B1', 'C', 'M'], 5: ['A', 'B1', 'C', 'B2', 'M'] };
+// Séances de la semaine selon leur nombre (A jambes, B1/B2 haut du corps, C cardio, E cardio doux,
+// M/M2 mobilité ciblée). Au-delà de 5 : cardio doux, 2e mobilité, 2e jambes, 2e haut du corps 1.
+const ORDRE_SEANCES = ['A', 'B1', 'C', 'B2', 'M', 'E', 'M2', 'A', 'E', 'B1'];
+const typesSemaine = (n) => (n === 4 ? ['A', 'B1', 'C', 'M'] : ORDRE_SEANCES.slice(0, Math.max(2, Math.min(10, n))));
+const CARDIO = ['C', 'E'];
+const RENFO = ['A', 'B1', 'B2'];
 const MAX_EXERCICES = { 30: 4, 45: 6, 60: 7, 90: 9 };
 const MAX_MOBILITE = { 30: 5, 45: 6, 60: 8, 90: 9 };
 
@@ -63,22 +68,57 @@ function repartirBlocs(nbSemaines) {
   return blocs.map((b, i) => ({ ...b, semaines: parts[i] }));
 }
 
+// Nombre de jours d'entraînement possibles : jours sans tennis, moins un jour de repos complet.
+export const joursDisponibles = (tennis) => Math.max(1, 7 - tennis.length - 1);
+
+// Séances maximum par semaine (2 par jour avec les journées doubles).
+export const seancesMaximum = (profil) => joursDisponibles(profil.tennis) * (profil.doubles ? 2 : 1);
+
+// Groupe les séances par jour. Journées doubles : cardio le matin + renforcement l'après-midi.
+// Renvoie une liste de journées ([['C', 'A'], ['B1'], ...]) ou null si ça ne rentre pas.
+export function grouperSeances(profil) {
+  const types = typesSemaine(profil.seances);
+  const dispo = joursDisponibles(profil.tennis);
+  let journees = types.map((t) => [t]);
+  if (profil.doubles) {
+    // 1) chaque cardio est associé à une séance de renforcement (de préférence les jambes : jour « dur »)
+    const libresRenfo = journees.filter((j) => RENFO.includes(j[0]));
+    for (const j of journees.filter((x) => CARDIO.includes(x[0]))) {
+      const r = libresRenfo.shift();
+      if (!r) break;
+      r.unshift(j[0]);
+      j.length = 0;
+    }
+    journees = journees.filter((j) => j.length);
+    // 2) encore trop de séances pour les jours libres : on double aussi les autres (mobilité le matin…)
+    while (journees.length > dispo) {
+      const seules = journees.filter((j) => j.length === 1);
+      if (seules.length < 2) break;
+      const matin = seules.find((j) => !RENFO.includes(j[0])) || seules[seules.length - 1];
+      const apres = seules.find((j) => j !== matin && RENFO.includes(j[0])) || seules.find((j) => j !== matin);
+      apres.unshift(matin[0]);
+      matin.length = 0;
+      journees = journees.filter((j) => j.length);
+    }
+  }
+  return journees.length <= dispo ? journees : null;
+}
+
 // Choisit les jours d'entraînement, bien répartis dans la semaine, hors tennis, avec au moins un jour de repos.
 function joursDeSeance(profil) {
   const libres = SEMAINE.filter((j) => !profil.tennis.includes(j));
-  const k = Math.max(1, Math.min(profil.seances, libres.length - 1));
-  const choisis = [];
-  for (let i = 0; i < k; i++) choisis.push(libres[Math.floor((i * libres.length) / k)]);
-  const types = TYPES_PAR_NOMBRE[profil.seances] || TYPES_PAR_NOMBRE[3];
+  // Profil impossible (ancienne sauvegarde…) : on retombe sur ce qui rentre.
+  const journees = grouperSeances(profil)
+    || grouperSeances({ ...profil, doubles: true })
+    || grouperSeances({ ...profil, doubles: true, seances: seancesMaximum({ ...profil, doubles: true }) });
+  const k = journees.length;
   const parJour = {};
-  choisis.forEach((j, i) => { parJour[j] = [types[i]]; });
-  // S'il y a plus de séances que de jours libres : on double les derniers jours.
-  types.slice(k).forEach((t, i) => parJour[choisis[choisis.length - 1 - (i % k)]].push(t));
+  journees.forEach((types, i) => { parJour[libres[Math.floor((i * libres.length) / k)]] = types; });
   return parJour;
 }
 
 // Exercices de mobilité (GOWOD) pour les zones prioritaires.
-function exercicesMobilite(profil, max) {
+function exercicesMobilite(profil, max, decalage = 0) {
   const g = contenu.mobilite_gowod;
   const zones = profil.zones.length ? profil.zones : ['hanches', 'dos', 'mollets'];
   const liste = [];
@@ -93,7 +133,11 @@ function exercicesMobilite(profil, max) {
       if (liste.length >= max) break;
     }
   }
-  return liste;
+  if (!decalage) return liste;
+  // 2e séance de mobilité de la semaine : on commence plus loin dans la liste pour varier.
+  const tout = exercicesMobilite(profil, 99);
+  const d = Math.floor(tout.length / 2);
+  return [...tout.slice(d), ...tout.slice(0, d)].slice(0, max);
 }
 
 // Texte d'une séance de renforcement ou de cardio (« Séance A – squat 3×12, … + protocole tibia »).
@@ -134,9 +178,16 @@ function texteSeance(type, profil, bloc, semaine) {
   return texte;
 }
 
-function texteMobilite(profil, semaine) {
+// Cardio doux : une séance entière (« Cardio doux 30–40 min (vélo…) »).
+function texteCardioDoux(profil, bloc, semaine) {
+  const e = contenu.seances.E;
+  if (semaine.allegee || semaine.affutage) return e.texte_allege;
+  return profil.duree <= 30 ? e.texte_court : e.par_bloc[bloc];
+}
+
+function texteMobilite(profil, semaine, decalage = 0) {
   const max = MAX_MOBILITE[profil.duree] || 6;
-  let items = exercicesMobilite(profil, max);
+  let items = exercicesMobilite(profil, max, decalage);
   if (semaine.allegee || semaine.affutage) items = items.slice(0, Math.max(3, items.length - 2));
   let texte = `Mobilité ciblée – ${items.join(', ')}`;
   if (profil.zones.includes('mollets')) texte += ' + protocole tibia';
@@ -149,8 +200,8 @@ function nomVacances(nom) {
   return /^[aeiouhéè]/i.test(n) ? `d'${n}` : `de ${n}`;
 }
 
-const TITRES = { A: 'Jambes', B1: 'Haut du corps 1 (force)', B2: 'Haut du corps 2', C: 'Cardio', M: 'Mobilité ciblée' };
-const TYPES_JOUR = { A: 'renfo', B1: 'renfo', B2: 'renfo', C: 'cardio', M: 'mob' };
+const TITRES = { A: 'Jambes', B1: 'Haut du corps 1 (force)', B2: 'Haut du corps 2', C: 'Cardio', E: 'Cardio doux', M: 'Mobilité ciblée', M2: 'Mobilité ciblée' };
+const TYPES_JOUR = { A: 'renfo', B1: 'renfo', B2: 'renfo', C: 'cardio', E: 'cardio', M: 'mob', M2: 'mob' };
 
 // Fabrique le plan. historique = jours déjà passés à garder (avant la date de début).
 export function genererPlan(profil, debut, vacances, historique = []) {
@@ -161,6 +212,11 @@ export function genererPlan(profil, debut, vacances, historique = []) {
   const parJour = joursDeSeance(profil);
   const epaule = profil.zones.includes('epaule');
   const avecM = Object.values(parJour).some((t) => t.includes('M'));
+  // Jour du haut du corps qui reçoit la routine épaule / la petite mobilité (une seule fois par semaine)
+  const jourB1 = Object.keys(parJour).find((j) => parJour[j].includes('B1'));
+  // Routine épaule arrière (zone épaule) : 2 fois par semaine au plus, le jour des jambes et le jour de mobilité.
+  const premier = (t) => SEMAINE.find((j) => parJour[j]?.includes(t));
+  const joursEpaule = new Set([premier('A'), avecM ? premier('M') : jourB1].filter(Boolean));
 
   // Semaine n° w → bloc, semaine dans le bloc, allégée ?
   // (une semaine sur 4 est allégée dans chaque bloc, comme dans le programme du coach)
@@ -207,20 +263,28 @@ export function genererPlan(profil, debut, vacances, historique = []) {
     const seances = [];
     const titres = [];
     for (const t of types) {
-      seances.push(t === 'M' ? texteMobilite(profil, s) : texteSeance(t, profil, s.num, s));
+      if (t === 'M' || t === 'M2') seances.push(texteMobilite(profil, s, t === 'M2' ? 1 : 0));
+      else if (t === 'E') seances.push(texteCardioDoux(profil, s.num, s));
+      else seances.push(texteSeance(t, profil, s.num, s));
       titres.push(TITRES[t]);
     }
+    // Journée double : « Cardio le matin + Jambes l'après-midi »
+    if (types.length === 2) {
+      titres[0] += ' le matin';
+      titres[1] += ' l\'après-midi';
+    }
     // Épaule prioritaire : routine épaule arrière le jour des jambes et le jour de mobilité.
-    if (epaule && (types.includes('A') || types.includes('M') || (!avecM && types.includes('B1')))) {
+    if (epaule && joursEpaule.has(nomJour)) {
       seances.push(`routine épaule arrière 15 min${s.allegee || s.affutage ? ' (2 séries)' : ''}`);
       titres.push('épaule arrière');
     }
     // Pas de jour de mobilité : un petit bloc de mobilité ciblée le jour du haut du corps.
-    if (!avecM && types.includes('B1')) {
+    if (!avecM && nomJour === jourB1) {
       seances.push(texteMobilite({ ...profil, duree: 30, zones: profil.zones }, s).replace(' + protocole tibia', ''));
       titres.push('mobilité ciblée');
     }
-    jours.push({ ...base, type: TYPES_JOUR[types[0]], titre: titres.join(' + ') + suffixe, seances });
+    const typeJour = types.some((t) => RENFO.includes(t)) ? 'renfo' : TYPES_JOUR[types[0]];
+    jours.push({ ...base, type: typeJour, titre: titres.join(' + ') + suffixe, seances });
   }
 
   return {
