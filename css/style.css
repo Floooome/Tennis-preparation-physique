@@ -368,7 +368,7 @@ button { font: inherit; color: inherit; }
 .case-cal.vacances { background: var(--vacances); }
 .case-cal.aujourdhui { outline: 4px solid var(--texte); outline-offset: -2px; }
 
-.case-cal .coche {
+.case-cal .coche, .date-semaine .coche {
   position: absolute;
   top: 2px;
   right: 3px;
@@ -382,7 +382,7 @@ button { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
 }
-.case-cal .coche.partielle { background: var(--moyen); font-size: .65rem; }
+.case-cal .coche.partielle, .date-semaine .coche.partielle { background: var(--moyen); font-size: .65rem; }
 .case-cal.faite .titre-cal { opacity: .7; }
 
 @media (min-width: 600px) {
@@ -607,3 +607,26 @@ h2 small { font-weight: 400; color: var(--doux); font-size: .8em; }
 .lien.bloc { display: block; }
 .info-mobilite { margin: -4px 0 8px 42px; font-size: .85rem; color: var(--doux); }
 .info-mobilite a { color: var(--accent); font-weight: 700; white-space: nowrap; }
+
+/* ---------- Calendrier : bascule Mois / Semaine et vue semaine ---------- */
+
+.bascule-vue { margin: 0 0 10px; }
+.liste-semaine { display: flex; flex-direction: column; gap: 8px; }
+.jour-semaine {
+  display: flex; gap: 10px; width: 100%; margin: 0; padding: 10px 12px 10px 10px;
+  text-align: left; font: inherit; color: var(--texte); cursor: pointer;
+  border-left: 6px solid var(--c, var(--bord));
+}
+.jour-semaine.hors { background: #eceef1; color: #9aa0aa; cursor: default; }
+.jour-semaine.aujourdhui { outline: 3px solid var(--texte); outline-offset: -1px; }
+.jour-semaine.faite { background: #effaf2; }
+.date-semaine { flex: 0 0 70px; white-space: nowrap; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.date-semaine .nom-jour { font-weight: 800; text-transform: capitalize; }
+.date-semaine .coche { position: static; }
+.contenu-semaine { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.badges-semaine { display: flex; flex-wrap: wrap; gap: 4px; }
+.contenu-semaine .badge { font-size: .72rem; padding: 2px 8px; }
+.titre-semaine { margin: 0; font-weight: 700; }
+.seances-semaine { margin: 0; padding-left: 18px; font-size: .9rem; }
+.seances-semaine li { padding: 1px 0; }
+.titre-semaine .doux { font-weight: 600; white-space: nowrap; }

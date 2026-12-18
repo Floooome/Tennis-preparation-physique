@@ -3,6 +3,7 @@
 // Adresses (après le #) :
 //   #/jour/2027-01-12        → détail d'un jour (l'écran « Aujourd'hui »)
 //   #/calendrier/2027-01     → calendrier du mois
+//   #/calendrier/semaine/2026-12-21 → calendrier de la semaine (lundi)
 //   #/suivi, #/reperes (repères du coach), #/reglages
 //   #/questionnaire           → questions pour le plan sur mesure
 
@@ -28,11 +29,11 @@ function jourParDefaut() {
 }
 
 function router() {
-  const [, ecran = 'jour', param] = location.hash.split('/');
+  const [, ecran = 'jour', param, param2] = location.hash.split('/');
 
   switch (ecran) {
     case 'calendrier':
-      afficherCalendrier(racine, param);
+      afficherCalendrier(racine, param, param2);
       break;
     case 'suivi':
       afficherSuivi(racine);

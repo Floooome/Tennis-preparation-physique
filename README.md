@@ -14,7 +14,7 @@ programme de préparation physique du 17 décembre 2026 au 4 avril 2027.
 | `js/programme.js` | Lecture du programme et découpage des séances en exercices |
 | `js/store.js` | Enregistrement du suivi sur le téléphone |
 | `js/bilan.js` | Calculs partagés (séance faite ou non, compteurs) |
-| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier, suivi, reperes (repères du coach, lus dans la clé `reperes_coach` du programme), questionnaire (plan sur mesure), reglages |
+| `js/ecrans/*.js` | Un fichier par écran : aujourdhui, calendrier (vue mois ou semaine, choix retenu), suivi, reperes (repères du coach, lus dans la clé `reperes_coach` du programme), questionnaire (plan sur mesure), reglages |
 | `js/generateur.js`, `data/plan-sur-mesure.json` | Plan sur mesure : le code qui assemble les séances, et le contenu (exercices par bloc et par matériel, zones, mobilité GOWOD) |
 | `js/duree.js` | Durée affichée sous le nom de chaque séance (estimée quand le programme ne l'écrit pas) |
 | `js/illustrations.js` | Vignettes d'exercices et grande image au toucher |
