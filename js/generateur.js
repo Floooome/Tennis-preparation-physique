@@ -214,9 +214,11 @@ export function genererPlan(profil, debut, vacances, historique = []) {
   const avecM = Object.values(parJour).some((t) => t.includes('M'));
   // Jour du haut du corps qui reçoit la routine épaule / la petite mobilité (une seule fois par semaine)
   const jourB1 = Object.keys(parJour).find((j) => parJour[j].includes('B1'));
-  // Routine épaule arrière (zone épaule) : 2 fois par semaine au plus, le jour des jambes et le jour de mobilité.
+  // Routine épaule arrière (zone épaule) : 3 fois par semaine au plus : jour des jambes, jour de mobilité,
+  // jour du haut du corps (sinon les autres jours d'entraînement).
   const premier = (t) => SEMAINE.find((j) => parJour[j]?.includes(t));
-  const joursEpaule = new Set([premier('A'), avecM ? premier('M') : jourB1].filter(Boolean));
+  const candidats = [premier('A'), premier('M'), jourB1, premier('B2'), premier('M2'), ...SEMAINE.filter((j) => parJour[j])];
+  const joursEpaule = new Set([...new Set(candidats.filter(Boolean))].slice(0, 3));
 
   // Semaine n° w → bloc, semaine dans le bloc, allégée ?
   // (une semaine sur 4 est allégée dans chaque bloc, comme dans le programme du coach)

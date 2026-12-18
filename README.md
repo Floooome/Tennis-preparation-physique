@@ -48,7 +48,7 @@ On peut aussi choisir « Garder le programme du coach ».
   un jour de repos complet). Avec « Journées doubles » : le cardio passe le matin d'un jour de renforcement
   (« Cardio le matin + Jambes l'après-midi »), jusqu'à 2 séances par jour. Au-delà de 5 séances :
   cardio doux, 2e séance de mobilité, 2e séance jambes, 2e séance haut du corps.
-- Zone épaule : routine épaule arrière 2 fois par semaine (jour des jambes et jour de mobilité).
+- Zone épaule : routine épaule arrière 3 fois par semaine (jour des jambes, jour de mobilité, jour du haut du corps).
 - Le plan est enregistré sur le téléphone (avec le suivi, donc aussi dans l'export JSON).
 - Réglages → « Refaire le questionnaire » : les jours déjà passés et les cases cochées sont gardés.
 - Réglages → « Revenir au programme du coach » : le fichier du coach reprend la main.
