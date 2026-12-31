@@ -3,7 +3,8 @@
 // Le contenu (exercices, zones, mobilité GOWOD) est dans data/plan-sur-mesure.json.
 //
 // profil = {
-//   objectif: "competition", libelle: "1re journée par équipes", date: "2027-04-04",
+//   objectif: "competition", semaines: 12,   // durée choisie
+//   date: "2027-03-24",                    // dernier jour du plan (calculé : début + durée)
 //   zones: ["epaule", "mollets"],          // dans l'ordre de priorité
 //   tennis: ["lundi"], seances: 4, duree: 45, materiel: "halteres"
 // }
@@ -229,7 +230,8 @@ export function genererPlan(profil, debut, vacances, historique = []) {
     }
   }
   const derniere = infosSemaine.length - 1;
-  infosSemaine[derniere].affutage = nbSemaines >= 3;
+  // Dernière semaine en affûtage (moins de volume, on arrive frais) pour la compétition et les tournois.
+  infosSemaine[derniere].affutage = nbSemaines >= 3 && ['competition', 'tournoi'].includes(profil.objectif);
 
   const jours = [...historique];
   for (let d = debut; d <= fin; d = ajouterJours(d, 1)) {
@@ -242,14 +244,6 @@ export function genererPlan(profil, debut, vacances, historique = []) {
     };
     const suffixe = s.affutage ? ' (affûtage)' : s.allegee ? ' (allégé)' : '';
 
-    if (d === fin) {
-      jours.push({ ...base, type: 'match', titre: profil.libelle, seances: [profil.libelle] });
-      continue;
-    }
-    if (d === ajouterJours(fin, -1) && profil.objectif !== 'forme') {
-      jours.push({ ...base, type: 'tennis', titre: 'Veille de l\'objectif', seances: ['Tennis léger 45 min + mobilité (rien de dur la veille)'] });
-      continue;
-    }
     if (profil.tennis.includes(nomJour)) {
       const vac = vacances(d);
       jours.push(vac

@@ -37,10 +37,10 @@ les données des sites ouverts seulement dans le navigateur s'ils ne sont pas ut
 
 ## Plan sur mesure (questionnaire)
 
-Au premier lancement, l'application pose quelques questions : objectif et date, zones à renforcer en priorité
+Au premier lancement, l'application pose quelques questions : objectif et durée du programme (4 à 24 semaines), zones à renforcer en priorité
 (dans l'ordre), jours de tennis, nombre de séances et durée maximale, matériel. Elle fabrique alors un plan
-complet jusqu'à la date de l'objectif : 4 blocs (fondations, force, puissance, affûtage), une semaine allégée
-sur 4, des exercices ajoutés pour chaque zone prioritaire et une séance de mobilité ciblée.
+complet pour la durée choisie : 4 blocs (fondations, force, puissance, affûtage), une semaine allégée
+sur 4 (dernière semaine en affûtage pour la compétition et les tournois), des exercices ajoutés pour chaque zone prioritaire et une séance de mobilité ciblée.
 On peut aussi choisir « Garder le programme du coach ».
 
 - Le plan commence aujourd'hui (ou demain si des cases sont déjà cochées aujourd'hui).

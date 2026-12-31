@@ -216,12 +216,13 @@ function cartePlan(g) {
     <section class="carte">
       <h2>📝 Mon plan sur mesure</h2>
       <ul class="recap">
-        <li><strong>Objectif :</strong> ${esc(p.libelle)}, le ${esc(formatLong(p.date))}</li>
+        <li><strong>Objectif :</strong> ${esc(p.semaines ? nom(q.objectifs, p.objectif) : p.libelle || nom(q.objectifs, p.objectif))}</li>
+        <li><strong>Durée :</strong> ${p.semaines ? `${p.semaines} semaines, ` : ''}jusqu'au ${esc(formatLong(p.date))}</li>
         <li><strong>Zones prioritaires :</strong> ${p.zones.length ? p.zones.map((z, i) => `${i + 1}. ${esc(nom(q.zones, z))}`).join(', ') : 'aucune'}</li>
         <li><strong>Tennis :</strong> ${p.tennis.length ? esc(p.tennis.join(', ')) : 'aucun jour fixe'} · ${p.seances} séances de prépa par semaine, ${p.duree} min max${p.doubles ? ', journées doubles' : ''}</li>
         <li><strong>Matériel :</strong> ${esc(nom(q.materiel, p.materiel))}</li>
       </ul>
-      <p class="aide">Pour changer la date ou les priorités, refaites le questionnaire : les jours passés sont gardés.</p>
+      <p class="aide">Pour changer la durée ou les priorités, refaites le questionnaire : les jours passés sont gardés.</p>
       <a class="bouton large" href="#/questionnaire/debut">Refaire le questionnaire</a>
       <button class="bouton secondaire large" data-r="coach">Revenir au programme du coach</button>
     </section>`;
